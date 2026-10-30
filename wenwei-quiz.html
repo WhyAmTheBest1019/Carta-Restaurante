@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网文口味测试</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 夜读：墨蓝纸面，朱砂印章是唯一的强调色，灯黄标记你的选择。单栏章节卡，一章一问，结尾盖章出结果。 */
+  --ink:#14161d;
+  --surface:#1c1f28;
+  --paper:#ebe4d6;
+  --mist:#9b9ca8;
+  --cinnabar:#cf4a3c;
+  --gold:#d9b36c;
+  --line:#2d313d;
+  --font-display:"Ma Shan Zheng","STKaiti","KaiTi","Kaiti SC",serif;
+  --font-body:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --font-ui:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ink);color:var(--paper);font-family:var(--font-body);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:40px 20px 72px;display:grid;gap:28px}
+
+header .eyebrow{font-family:var(--font-ui);font-size:12px;letter-spacing:.24em;color:var(--gold);margin:0 0 6px}
+header h1{font-family:var(--font-display);font-weight:400;font-size:clamp(38px,8vw,58px);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:.02em}
+header h1 em{font-style:normal;color:var(--cinnabar)}
+header .lede{color:var(--mist);margin:12px 0 0;max-width:34em}
+
+.chapter{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px 22px 18px;scroll-margin-top:16px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--font-ui);font-size:12px;letter-spacing:.2em;color:var(--mist)}
+.meta .vol{color:var(--gold)}
+.meta .count{font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.bar{height:2px;background:var(--line);margin:10px 0 22px;border-radius:2px;overflow:hidden}
+.fill{height:100%;background:var(--cinnabar);transition:width .3s ease}
+.ch-title{font-family:var(--font-display);font-weight:400;font-size:32px;line-height:1.25;margin:0 0 10px;outline:none;text-wrap:balance}
+.scene{font-size:18px;line-height:1.85;margin:0 0 20px;max-width:34em}
+
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:start;width:100%;text-align:left;background:transparent;border:1px solid var(--line);border-radius:6px;padding:13px 14px;color:var(--paper);font:inherit;font-size:16px;line-height:1.7;cursor:pointer;transition:border-color .15s,background-color .15s}
+.opt:hover{border-color:#4b5060;background:rgba(235,228,214,.03)}
+.opt .mk{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--cinnabar);color:var(--cinnabar);border-radius:4px;font-family:var(--font-display);font-size:19px;line-height:1}
+.opt[aria-pressed="true"]{border-color:var(--gold);background:rgba(217,179,108,.08)}
+.opt[aria-pressed="true"] .mk{background:var(--cinnabar);color:var(--paper)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.shelf{display:flex;flex-wrap:wrap;row-gap:20px;padding-top:18px}
+.slot{height:214px;display:flex;align-items:flex-end;padding:0 4px;border-bottom:6px solid #3b3029}
+.spine{writing-mode:vertical-rl;width:42px;height:var(--h);background:var(--tone);color:var(--paper);border:none;border-radius:3px 3px 0 0;font-family:var(--font-body);font-size:14px;letter-spacing:.12em;padding:14px 0;display:flex;align-items:center;justify-content:flex-start;cursor:pointer;box-shadow:inset -5px 0 0 rgba(0,0,0,.24),inset 3px 0 0 rgba(255,255,255,.06);transition:transform .18s ease}
+.spine:hover{transform:translateY(-6px)}
+.spine[aria-pressed="true"]{transform:translateY(-14px);box-shadow:inset -5px 0 0 rgba(0,0,0,.24),0 0 0 2px var(--gold)}
+.picked{margin:14px 0 0;font-size:15px;color:var(--mist);min-height:1.75em}
+.picked b{color:var(--paper);font-weight:600}
+
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;min-height:42px}
+.link{background:none;border:none;color:var(--mist);font-family:var(--font-ui);font-size:14px;padding:8px 2px;cursor:pointer}
+.link:hover{color:var(--paper)}
+.link[disabled]{visibility:hidden}
+.primary{background:var(--cinnabar);color:var(--paper);border:none;border-radius:4px;padding:10px 18px;font-family:var(--font-ui);font-size:15px;cursor:pointer}
+.primary[disabled]{opacity:.4;cursor:not-allowed}
+.ghost{background:transparent;color:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px 18px;font-family:var(--font-ui);font-size:15px;cursor:pointer}
+.ghost:hover{border-color:#4b5060}
+.hint{font-family:var(--font-ui);font-size:12px;color:var(--mist)}
+
+.result{display:grid;gap:34px}
+.verdict{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.seal{width:96px;height:96px;background:var(--cinnabar);color:#f7efe2;font-family:var(--font-display);font-size:36px;line-height:1.08;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;border-radius:6px;transform:rotate(-5deg);box-shadow:inset 0 0 0 5px var(--cinnabar),inset 0 0 0 7px rgba(247,239,226,.7);animation:stamp .55s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes stamp{from{transform:rotate(-5deg) scale(1.4);opacity:.35}to{transform:rotate(-5deg) scale(1);opacity:1}}
+.persona .label{font-family:var(--font-ui);font-size:12px;letter-spacing:.24em;color:var(--gold)}
+.persona h2{font-family:var(--font-display);font-weight:400;font-size:clamp(30px,6.4vw,42px);line-height:1.2;margin:4px 0 8px;text-wrap:balance}
+.persona p{margin:0}
+
+.sec h3{font-family:var(--font-ui);font-size:12px;letter-spacing:.24em;color:var(--gold);font-weight:500;margin:0 0 16px;display:flex;align-items:center;gap:12px}
+.sec h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.sec .note{font-family:var(--font-ui);font-size:12px;color:var(--mist);margin:12px 0 0;line-height:1.6}
+
+.genres{display:grid;gap:9px}
+.g-row{display:grid;grid-template-columns:7.4em 1fr 3.2em;gap:12px;align-items:center;font-size:15px}
+.g-row .nm{color:var(--mist)}
+.g-track{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.g-fill{height:100%;background:#5b5f6f;border-radius:4px}
+.g-row .pc{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--font-ui);font-size:14px;color:var(--mist)}
+.g-row.top .nm,.g-row.top .pc{color:var(--paper)}
+.g-row.top .g-fill{background:var(--cinnabar)}
+
+.meters{display:grid;gap:20px}
+.m-row{display:grid;grid-template-columns:5.6em 1fr 5.6em;gap:14px;align-items:center;font-size:14px;font-family:var(--font-ui);color:var(--mist)}
+.m-row .r{text-align:right}
+.m-row .on{color:var(--paper)}
+.m-track{position:relative;height:2px;background:var(--line)}
+.m-track::before{content:"";position:absolute;left:50%;top:-5px;width:1px;height:12px;background:#474c5a}
+.m-dot{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--gold);transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(217,179,108,.16)}
+
+.prefs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.pref{background:var(--surface);padding:14px 16px}
+.pref .k{font-family:var(--font-ui);font-size:12px;color:var(--mist);letter-spacing:.12em}
+.pref .v{font-size:17px;margin-top:2px}
+.pref .s{font-size:13px;color:var(--mist);margin-top:2px;line-height:1.6}
+.pref.wide{grid-column:1/-1}
+
+.tm{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px}
+.tm .num{font-family:var(--font-display);font-size:66px;line-height:1;color:var(--cinnabar);font-variant-numeric:tabular-nums}
+.tm .num small{font-size:28px;margin-left:2px}
+.tm .vd{font-size:18px;font-weight:600;margin:0 0 8px}
+.tm ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px;line-height:1.65}
+.tm li{padding-left:1.3em;position:relative}
+.tm li::before{content:"+";position:absolute;left:0;color:var(--gold);font-family:var(--font-ui)}
+.tm li.neg{color:var(--mist)}
+.tm li.neg::before{content:"−";color:var(--mist)}
+
+.books{display:grid}
+.book{display:grid;gap:5px;padding:15px 0;border-top:1px solid var(--line)}
+.book:first-child{border-top:none;padding-top:0}
+.book .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.book .tt{font-size:18px;font-weight:600}
+.book .au{font-family:var(--font-ui);font-size:13px;color:var(--mist)}
+.book p{margin:0;font-size:15px}
+.why{font-family:var(--font-ui);font-size:12px;color:var(--gold);letter-spacing:.04em}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.copybox{width:100%;min-height:210px;margin-top:12px;background:var(--ink);color:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px;font-family:var(--font-ui);font-size:13px;line-height:1.6;resize:vertical}
+.toast{font-family:var(--font-ui);font-size:13px;color:var(--gold)}
+
+@media (max-width:480px){
+  .chapter{padding:20px 16px 16px}
+  .ch-title{font-size:28px}
+  .scene{font-size:17px}
+  .prefs{grid-template-columns:1fr}
+  .verdict{gap:18px}
+  .seal{width:78px;height:78px;font-size:29px}
+  .tm{grid-template-columns:1fr;gap:10px}
+  .g-row{grid-template-columns:6.6em 1fr 2.8em;gap:10px;font-size:14px}
+  .m-row{grid-template-columns:4.8em 1fr 4.8em;gap:10px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="eyebrow">网文口味测试 · 五卷二十五章</p>
+    <h1>下一章，<br>你选<em>哪条路</em>？</h1>
+    <p class="lede">每一章是一个剧情岔路口，凭第一直觉选就好。测完会告诉你偏爱的题材和口味，推荐几本书，再算一算《天命之上》合不合你的胃口。</p>
+  </header>
+  <div id="app" aria-live="polite"></div>
+</main>
+
+<script>
+const STEMS = '甲乙丙丁戊己庚辛壬癸';
+
+const G = {
+  xianxia:  { n:'修仙·仙侠',   s:'修仙',   seal:'仙途', d:'你向往长生与大道，爱看凡人一步步踏上仙途。' },
+  xuanhuan: { n:'东方玄幻',     s:'玄幻',   seal:'玄幻', d:'你爱看少年逆袭、越级挑战，热血和爽感缺一不可。' },
+  urban:    { n:'都市异能',     s:'都市',   seal:'都市', d:'你喜欢超凡就藏在身边：熟悉的城市底下，还有另一个世界。' },
+  apoc:     { n:'末世废土',     s:'末世',   seal:'废土', d:'你偏爱文明崩塌之后的世界，想看废墟里的人性和秩序如何重建。' },
+  eerie:    { n:'诡异·克苏鲁', s:'诡异',   seal:'诡异', d:'你着迷于不可名状的东西，越是细思极恐，越停不下来。' },
+  infinite: { n:'无限流·游戏', s:'无限流', seal:'无限', d:'你喜欢规则、副本和生死游戏，享受在限制里找出路的快感。' },
+  mystery:  { n:'悬疑推理',     s:'悬疑',   seal:'悬疑', d:'你是天生的解谜者，等的就是伏笔回收、真相大白的那一刻。' },
+  scifi:    { n:'科幻星际',     s:'科幻',   seal:'星海', d:'你对星空和技术着迷，喜欢有逻辑撑着的宏大想象。' },
+  history:  { n:'历史权谋',     s:'历史',   seal:'权谋', d:'你爱看朝堂与天下，权谋、争霸、种田基建都能让你兴奋。' },
+  western:  { n:'西方奇幻',     s:'西幻',   seal:'奇幻', d:'剑与魔法、教会与学院，异域的奇幻世界对你有天然的吸引力。' },
+  wuxia:    { n:'武侠江湖',     s:'武侠',   seal:'江湖', d:'你心里有一个江湖，爱看快意恩仇、侠骨柔情。' },
+  daily:    { n:'轻松日常',     s:'日常',   seal:'日常', d:'你看书是为了开心，好笑、温暖、没负担的故事最对胃口。' }
+};
+const GK = Object.keys(G);
+
+const Q = [
+  { vol:'卷一 · 开局', ch:'睁眼', text:'一阵剧痛之后，你在陌生的地方醒来。睁开眼，你看到的是：', opts:[
+    ['云雾缭绕的仙山脚下。山门前挂着木牌“三年一度，开山收徒”，测灵根的队伍排出去二里地。', {xianxia:3, xuanhuan:1}],
+    ['一座被藤蔓吞没的城市废墟。远处传来变异兽的嚎叫，你口袋里只有半瓶水和一把生锈的扳手。', {apoc:3, dark:1}],
+    ['一间煤气灯摇曳的旧公寓。桌上摊着一本笔记，最后一页是用血写的：“不要相信镜子里的你。”', {western:2, eerie:2, mystery:1}],
+    ['你自己的出租屋。手机亮着一条推送：“灵气复苏倒计时：72 小时。”', {urban:3, fast:1}],
+    ['一艘飞船的冷冻舱。舱门上的日期告诉你，你已经睡了三百年。', {scifi:3, mystery:1}],
+    ['江南烟雨里的一座小镇，镖局门口。你是今天新来的趟子手。', {wuxia:3, history:1}]
+  ]},
+  { vol:'卷一 · 开局', ch:'金手指', text:'就在这时，你的脑海里响起一个声音。你希望它是：', opts:[
+    ['“叮！签到系统已绑定。今日签到奖励：神级悟性 ×1。”', {gf_system:3, fast:2, simple:1, urban:1, daily:1}],
+    ['“小子，老夫被困在这枚戒指里三千年了。想变强吗？”', {gf_grandpa:3, xuanhuan:2, xianxia:1}],
+    ['什么声音都没有。没有系统，没有外挂，只能靠自己的脑子和双手。', {gf_none:3, hard:1, dark:1, apoc:1, solo:1}],
+    ['一段不属于此刻的记忆涌了进来：你重生了，回到一切悲剧发生之前的十年。', {gf_rebirth:3, urban:1, history:1, fast:1}],
+    ['一行冰冷的提示：“欢迎进入游戏。存活七天即可通关，死亡即抹杀。”', {infinite:3, dark:1, fast:1}]
+  ]},
+  { vol:'卷一 · 开局', ch:'第一行', text:'你翻开一本新书。下面哪个开头，会让你一口气读下去？', opts:[
+    ['“三十年河东，三十年河西，莫欺少年穷！”被当众退婚的少年攥紧了拳头。', {xuanhuan:3, fast:2, simple:1}],
+    ['密室里的死者面带微笑，墙上用他的血写着两个字：第七。', {mystery:3, eerie:1, dark:1}],
+    ['审讯室里，他被指控策划颠覆世界秩序。他叹了口气：“我真的只是个修车的。”', {apoc:1, urban:1, eerie:1, mc_scheming:1, mc_funny:1, hard:1}],
+    ['宣和二年，汴京的雪下得正紧。离靖康之变还有七年。', {history:3, hard:1}],
+    ['“你好，欢迎来到地球。”外星人开口第一句，说的是标准普通话。', {scifi:2, daily:1, mc_funny:1}],
+    ['【第一轮游戏开始。本轮淘汰率：90%。】', {infinite:3, dark:1, fast:1}]
+  ]},
+  { vol:'卷一 · 开局', ch:'秘境', text:'秘境深处，你和一个萍水相逢的同伴同时发现了一件至宝。你注意到，他的手已经悄悄按在了刀柄上。你会：', opts:[
+    ['先下手为强，斩草除根。', {mc_ruthless:3, dark:1, xianxia:1, xuanhuan:1}],
+    ['退后三步，装作对宝物毫无兴趣，等他和别人斗个两败俱伤。', {mc_cautious:2, mc_scheming:1, xianxia:1}],
+    ['主动开口谈条件：宝物归你，但你欠我一个人情，日后我来讨。', {mc_scheming:2, history:1, group:1}],
+    ['转身就跑。宝物出现得这么巧，十有八九是陷阱。', {mc_cautious:2, eerie:1, mystery:1}],
+    ['把宝物往他怀里一推：“兄弟你拿着，我看你挺缺这个的。”', {mc_hero:1, mc_funny:2, daily:1, light:1}]
+  ]},
+  { vol:'卷二 · 修行', ch:'瓶颈', text:'修为卡在瓶颈整整一年了。你决定：', opts:[
+    ['闭关。不突破就不出关，哪怕三百年。', {mc_cautious:2, slow:2, xianxia:2, solo:1}],
+    ['去生死边缘历练，在一场场死斗里逼出潜力。', {xuanhuan:2, wuxia:1, fast:1, mc_hero:1}],
+    ['拆开功法原理，自己推一套更高效的体系出来。', {hard:3, scifi:1, western:1}],
+    ['去刷副本。听说第七层的首领会掉落突破丹。', {infinite:2, fast:1, mc_funny:1}],
+    ['不修了。下山开个小饭馆，日子也挺好。', {daily:3, light:2, slow:1}]
+  ]},
+  { vol:'卷二 · 修行', ch:'力量', text:'如果只能拥有一种力量，你选：', opts:[
+    ['御剑乘风，一念之间移山填海。', {xianxia:3}],
+    ['一具可以无限改造的机械义体，外加黑进任何系统的本事。', {scifi:3, hard:1}],
+    ['看得见“不该看见的东西”，还能和它们说话。', {eerie:3, mystery:1}],
+    ['一身横练功夫，一拳打碎山岳。', {wuxia:2, xuanhuan:1, urban:1}],
+    ['与龙立约，驱使元素，吟唱古老的咒文。', {western:3}],
+    ['能把任何一堆废铁改造成武器的手艺。', {apoc:2, hard:1}],
+    ['每天早上，能看到三天后的新闻。', {urban:1, mystery:2, mc_scheming:1}]
+  ]},
+  { vol:'卷二 · 修行', ch:'设定', text:'你在书里读到这样一段：“世间有十二条超凡之路，每条分九阶。每次晋升都要完成特定的仪式，力量越强，失控的风险越大……”你的反应是：', opts:[
+    ['太好了，再来点。我已经开始画关系图了。', {hard:3, western:1, eerie:1}],
+    ['有点多。不过只要剧情好看，我愿意慢慢消化。', {hard:1, slow:1}],
+    ['记不住。练气、筑基、金丹、元婴就挺好。', {simple:2, xianxia:1}],
+    ['设定无所谓，主角能打、打得爽就行。', {simple:2, fast:2, xuanhuan:1}]
+  ]},
+  { vol:'卷二 · 修行', ch:'师父', text:'故事过半，你发现一直待你如亲子的师父，正是当年灭你满门的幕后黑手。接下来你最想看：', opts:[
+    ['当场翻脸，越级反杀，血债血偿。', {fast:2, mc_ruthless:2, xuanhuan:1}],
+    ['不动声色，照样叫他师父，暗中布局十年。', {mc_scheming:3, slow:1, history:1}],
+    ['慢慢挖出他的动机。也许他有不得不这么做的理由。', {mystery:1, hard:1, group:1, slow:1}],
+    ['再往下挖，师父背后还有更古老的存在在操纵一切。世界的真相远比想象中可怕。', {eerie:3, hard:1, dark:1}]
+  ]},
+  { vol:'卷三 · 天下', ch:'光门', text:'一道光门在你面前打开。你最想走进哪一扇？', opts:[
+    ['一座规则怪谈酒店。“零点后不要回应敲门声。”“本酒店没有十三楼。”', {infinite:2, eerie:2, mystery:1}],
+    ['一场百人大逃杀，只有最后一个人能活着出去。', {infinite:2, apoc:1, dark:1, fast:1}],
+    ['一款全息网游的开服第一天，你刚发现了一个隐藏职业。', {infinite:2, fast:1, daily:1}],
+    ['一座浮在云端的魔法学院，今天是新生入学日。', {western:3, daily:1}],
+    ['都不进。我只想在现实世界里慢慢变强。', {urban:2, xianxia:1, slow:1}]
+  ]},
+  { vol:'卷三 · 天下', ch:'信号', text:'人类收到一段来自四光年外的信号，破译后只有两个字：快逃。你最想看到：', opts:[
+    ['科学家们分析信号、推演对方的科技水平，越硬核越好。', {scifi:3, hard:2}],
+    ['普通人在这个大时代里的挣扎、选择和告别。', {scifi:1, apoc:1, group:2, dark:1}],
+    ['信号的来源根本不是外星人，而是某种人类无法理解的东西。', {eerie:2, mystery:1, scifi:1}],
+    ['主角一拳打爆外星舰队，地球我罩着。', {fast:2, simple:2, urban:1, solo:1}]
+  ]},
+  { vol:'卷三 · 天下', ch:'营地', text:'末世第三年，你守着一个百人营地。一群饥饿的难民来到门口，可你的粮食只够撑一个月。你会：', opts:[
+    ['开门。人性是末世里最后不能丢的东西。', {mc_hero:3, apoc:1, group:1, light:1}],
+    ['只收有用的人：医生、工程师、能打的。', {mc_scheming:1, apoc:2, hard:1}],
+    ['紧闭大门。必要的时候，开枪。', {mc_ruthless:2, dark:2, apoc:1, solo:1}],
+    ['带上能打的，去抢附近军阀囤的物资。', {fast:1, mc_hero:1, apoc:1, history:1}]
+  ]},
+  { vol:'卷三 · 天下', ch:'客栈', text:'你在江南一家客栈歇脚。角落里，一位白衣剑客正独自饮酒。你会：', opts:[
+    ['上前拼桌，喝酒论剑，结交一位生死之交。', {wuxia:3, group:1}],
+    ['暗中留意。他袖口的血迹还没干，而今天城里刚死了一位知府。', {mystery:2, wuxia:1, history:1}],
+    ['悄悄替他付了酒钱，转身离开。', {wuxia:2, light:1}],
+    ['客栈太土了，我宁愿在太空站的酒吧里遇见一个义体佣兵。', {scifi:2, wuxia:-1}],
+    ['我更想在矮人酒馆里遇见一位半精灵吟游诗人。', {western:2, wuxia:-1}]
+  ]},
+  { vol:'卷三 · 天下', ch:'权柄', text:'你阴差阳错成了一方势力的掌权者。最让你兴奋的是：', opts:[
+    ['招兵买马，开疆拓土，一统天下。', {history:2, xuanhuan:1, fast:1}],
+    ['种田基建，看着小村子一步步变成钢铁之城。', {history:1, scifi:1, daily:1, hard:1, slow:1}],
+    ['朝堂上的合纵连横、勾心斗角。', {history:3, mc_scheming:1, hard:1}],
+    ['权力太麻烦，交给别人。我只想逍遥自在。', {xianxia:1, wuxia:1, daily:2, mc_cautious:1, solo:1}]
+  ]},
+  { vol:'卷三 · 天下', ch:'觉醒', text:'你一夜之间觉醒了超能力，但普通人对这个“里世界”一无所知。你会：', opts:[
+    ['白天上班摸鱼，晚上悄悄打怪，谁也不告诉。', {urban:3, mc_cautious:1, daily:1, solo:1}],
+    ['加入官方的超凡事务局，当一名特工。', {urban:2, group:1}],
+    ['先用能力赚钱，财务自由了再谈拯救世界。', {urban:2, daily:1, fast:1, mc_funny:1}],
+    ['先弄清楚这股力量从哪来，为什么偏偏是我。', {mystery:1, eerie:1, hard:1}]
+  ]},
+  { vol:'卷三 · 天下', ch:'命案', text:'一桩离奇命案摆在你面前。你最享受的是哪个部分？', opts:[
+    ['自己抽丝剥茧，先猜凶手，最后对答案。', {mystery:3, hard:1}],
+    ['越查越不对劲，案子背后牵扯着超自然的东西。', {eerie:2, mystery:1}],
+    ['推理太累，让主角直接用能力看穿真相吧。', {simple:2, fast:1, urban:1}],
+    ['原来整桩案子只是一场更大阴谋的开端，一路牵到朝堂之上。', {history:2, mystery:1, hard:1}]
+  ]},
+  { vol:'卷四 · 人物', ch:'台词', text:'下面哪句台词，最像你心目中的主角？', opts:[
+    ['“莫欺少年穷！”', {mc_hero:1, xuanhuan:2, fast:1}],
+    ['“稳住。先布三层阵法，再吞一颗保命丹，然后再观察观察。”', {mc_cautious:3, daily:1}],
+    ['“我只是个普通人啊。”（刚刚单挑了一位神明）', {mc_funny:3, daily:1}],
+    ['“你以为的每一步，都在我的算计之中。”', {mc_scheming:3}],
+    ['“挡我者，死。”', {mc_ruthless:3, dark:1, solo:1}],
+    ['“只要我还站着，身后的人就一个都不会倒下。”', {mc_hero:3}],
+    ['“十年磨一剑，霜刃未曾试。”', {wuxia:3, slow:1}]
+  ]},
+  { vol:'卷四 · 人物', ch:'同伴', text:'你更喜欢怎样的队伍？', opts:[
+    ['我一个人就是一支队伍，队友只是背景板。', {solo:3}],
+    ['每个队友都有完整的故事线和高光时刻，像在看群像剧。', {group:3, hard:1}],
+    ['有一个和我斗嘴不断、最后能托付后背的搭档。', {rom_single:2, group:1}],
+    ['有个说话特别欠的吐槽役，天天把我逗笑。', {daily:2, mc_funny:1, light:1}]
+  ]},
+  { vol:'卷四 · 人物', ch:'感情', text:'关于感情线，你更喜欢：', opts:[
+    ['越淡越好，没有也行，专心搞事业。', {rom_none:3}],
+    ['一生一世一双人，从相识到相守。', {rom_single:3}],
+    ['后宫、多女主（或多男主），热闹点好。', {rom_harem:3}],
+    ['情感细腻，虐一点也没关系，我想哭着看完。', {rom_deep:3, dark:1}]
+  ]},
+  { vol:'卷四 · 人物', ch:'仇人', text:'主角终于报了大仇，仇人跪在地上求饶。你希望：', opts:[
+    ['一剑斩下，干净利落。', {mc_ruthless:2, fast:1}],
+    ['废他修为，让他活着看自己失去一切。', {dark:2, mc_ruthless:1}],
+    ['放他走。冤冤相报何时了。', {mc_hero:2, wuxia:1, light:1}],
+    ['仇人苦笑：“你真以为是我？”原来他也只是一枚棋子。', {mystery:1, hard:1, mc_scheming:1, history:1}]
+  ]},
+  { vol:'卷四 · 人物', ch:'神明', text:'一尊神明降临，对你说：“臣服于我，你将得到无上的力量。”你会：', opts:[
+    ['“要我臣服？有本事就杀了我。”', {mc_hero:1, mc_ruthless:1, xuanhuan:1, fast:1}],
+    ['先假意臣服，拿到力量，以后再反咬一口。', {mc_scheming:3, dark:1}],
+    ['认真研究这个“神”到底是什么东西。也许它根本不是神。', {eerie:2, hard:1, scifi:1}],
+    ['“能不能别找我？我只想安安静静地活着。”', {mc_cautious:2, mc_funny:1, daily:1}]
+  ]},
+  { vol:'卷五 · 口味', ch:'日常', text:'你最爱看哪种日常？', opts:[
+    ['主角在小镇开了家书店，招待形形色色的奇怪客人。', {daily:3, urban:1, slow:1, light:1}],
+    ['宗门日常，每位师兄师姐都有自己的怪癖。', {xianxia:1, daily:2, group:1}],
+    ['魔法学院的期末考试周，全员在图书馆熬夜。', {western:2, daily:1, group:1}],
+    ['两场大战之间，战友们围着篝火喝酒吹牛。', {group:2, apoc:1, wuxia:1}],
+    ['不需要日常，剧情一刻不停地往前推。', {fast:2, daily:-1, solo:1}]
+  ]},
+  { vol:'卷五 · 口味', ch:'结局', text:'你更喜欢怎样的结局？', opts:[
+    ['主角站上世界之巅，万族来朝，大圆满。', {xuanhuan:2, fast:1, light:1}],
+    ['赢了，但代价沉重，有人没能走到最后。', {dark:2, group:1, apoc:1}],
+    ['开放式结局，留一点余味给我自己想。', {hard:1, dark:1, slow:1}],
+    ['和喜欢的人归隐田园，平平淡淡才是真。', {daily:2, rom_single:1, light:2, wuxia:1}],
+    ['主角终于逃出无限轮回的游戏，回到现实。可这里，真的是现实吗？', {infinite:2, eerie:1, mystery:1}]
+  ]},
+  { vol:'卷五 · 口味', ch:'书架', type:'shelf', text:'书架上摆着十二本书（书名都是编的）。凭第一感觉，你会先抽出哪一本？', opts:[
+    ['我在修仙界苟成了老祖', {xianxia:3, mc_cautious:1}, '#6f2e29', 178],
+    ['退婚之后我觉醒了神血', {xuanhuan:3, fast:1}, '#3c4a66', 196],
+    ['下班后我在城市斩妖', {urban:3}, '#5b4a2c', 186],
+    ['废土拾荒日记', {apoc:3}, '#2f4d47', 168],
+    ['深渊回响', {eerie:3, dark:1}, '#44324f', 200],
+    ['这个副本有点不对劲', {infinite:3, mc_funny:1}, '#695838', 184],
+    ['第七个死者', {mystery:3}, '#33424f', 176],
+    ['星海尽头的灯塔', {scifi:3}, '#5c2e3a', 198],
+    ['大宋权臣', {history:3}, '#3f5236', 166],
+    ['巫师塔的最后学徒', {western:3}, '#573f34', 192],
+    ['一剑霜寒十四州', {wuxia:3}, '#2b3c5c', 182],
+    ['我家书店只在深夜营业', {daily:3, light:1}, '#68402c', 202]
+  ]},
+  { vol:'卷五 · 口味', ch:'篇幅', text:'你通常能追多长的书？', opts:[
+    ['三百万字以上的长篇巨著，我也啃得动。', {len_long:3, slow:1}],
+    ['一两百万字刚刚好。', {len_mid:3}],
+    ['几十万字完本的精品就够了。', {len_short:3, fast:1}],
+    ['不看字数，好看就行。', {len_any:3}]
+  ]},
+  { vol:'卷五 · 口味', ch:'雷点', type:'multi', text:'以下哪些会让你直接弃书？可以多选，都没有就选最后一项。', opts:[
+    ['后宫、种马', {rom_harem:-4}, 'harem'],
+    ['主角圣母，以德报怨', {mc_hero:-2}, 'saint'],
+    ['降智反派，无脑打脸', {simple:-1, hard:1}, 'dumb'],
+    ['主角太惨，一直被虐', {dark:-1, light:2}, 'abuse'],
+    ['设定太复杂，看不懂', {simple:2, hard:-2}, 'complex'],
+    ['节奏太慢，水字数', {fast:2, slow:-1}, 'slow'],
+    ['恐怖、血腥描写', {eerie:-4, light:1}, 'horror'],
+    ['系统流', {gf_system:-3}, 'system'],
+    ['都没有，我很杂食', {}, null]
+  ], none:8 }
+];
+const N = Q.length;
+
+const MC = {
+  ruthless:['杀伐果断型','有仇当场报，看不得主角磨叽。'],
+  cautious:['苟道稳健型','活下来才有一切，越稳越安心。'],
+  scheming:['腹黑智谋型','最好的胜利，是对手到最后才明白自己输了。'],
+  funny:['沙雕吐槽型','主角得有梗，嘴上不饶人。'],
+  hero:['热血守护型','主角要有底线和担当，燃起来最好看。']
+};
+const GF = {
+  system:['系统流','面板、任务、奖励，看数值往上涨就开心。'],
+  grandpa:['随身老爷爷','有个神秘传承或者导师带一带。'],
+  none:['无金手指','靠脑子和双手，赢得才踏实。'],
+  rebirth:['重生先知','带着未来的记忆回来，弥补遗憾。']
+};
+const ROM = {
+  none:['事业为重','感情线越淡越好。'],
+  single:['一生一世一双人','专一、细水长流的感情线。'],
+  harem:['多女主','热闹点好，几条感情线并行。'],
+  deep:['情感细腻','愿意为一段感情哭一场。']
+};
+const LEN = {
+  long:['长篇巨著','三百万字以上也啃得动。'],
+  mid:['中长篇','一两百万字刚刚好。'],
+  short:['精品短篇','几十万字完本最舒服。'],
+  any:['不挑字数','好看就行。']
+};
+const BAN = { harem:'后宫种马', saint:'圣母主角', dumb:'降智反派', abuse:'虐主', complex:'设定太复杂', slow:'节奏太慢', horror:'恐怖血腥', system:'系统流' };
+const PAIRS = [
+  { a:'fast',   b:'slow',  la:'快节奏爽', lb:'慢热铺垫', ta:'爽文快读派', tb:'慢热细品派' },
+  { a:'light',  b:'dark',  la:'轻松温暖', lb:'黑暗残酷', ta:'治愈系',     tb:'黑暗系' },
+  { a:'simple', b:'hard',  la:'简单直给', lb:'设定硬核', ta:'直给爽感派', tb:'设定考据派' },
+  { a:'solo',   b:'group', la:'主角中心', lb:'群像',     ta:'主角中心派', tb:'群像党' }
+];
+const TRAIT = { fast:'快节奏', slow:'慢热', dark:'基调偏暗', light:'轻松', hard:'设定硬核', simple:'好上手', group:'群像', solo:'主角中心' };
+
+const BOOKS = [
+  { t:'凡人修仙传', a:'忘语', g:{xianxia:3}, st:['slow','solo','dark'], mc:'cautious', f:[], n:'凡人流的开山之作。主角资质平平，靠谨慎和算计一步步往上走，修仙界的残酷写得很真实。' },
+  { t:'仙逆', a:'耳根', g:{xianxia:3}, st:['dark','solo'], mc:'ruthless', f:['abuse'], n:'杀伐果断、执念极深的修仙故事，悲壮感很强。' },
+  { t:'玄鉴仙族', a:'季越人', g:{xianxia:3, history:1}, st:['group','hard','dark','slow'], mc:'scheming', f:['complex'], n:'家族修仙，一代代人接力往上走，群像和宿命感都很重。' },
+  { t:'赤心巡天', a:'情何以甚', g:{xianxia:2, history:2}, st:['group','hard','slow'], mc:'hero', f:['complex'], n:'修仙加天下大势，群像、权谋、文笔都在线，偏慢热。' },
+  { t:'我师兄实在太稳健了', a:'言归正传', g:{xianxia:2, daily:2}, st:['light','fast'], mc:'cautious', f:[], n:'苟道加搞笑，主角稳得离谱，读起来很轻松。' },
+  { t:'斗破苍穹', a:'天蚕土豆', g:{xuanhuan:3}, st:['fast','simple','solo'], mc:'hero', f:['harem'], n:'退婚流的代表作，升级打脸，节奏明快。' },
+  { t:'完美世界', a:'辰东', g:{xuanhuan:3}, st:['fast','group'], mc:'hero', f:[], n:'从大荒少年一路打到诸天，热血宏大的玄幻史诗。' },
+  { t:'牧神记', a:'宅猪', g:{xuanhuan:3, mystery:1}, st:['hard','group'], mc:'hero', f:[], n:'开局残老村，伏笔多、脑洞大，热血里藏着谜题。' },
+  { t:'大王饶命', a:'会说话的肘子', g:{urban:3, daily:2}, st:['light','fast'], mc:'funny', f:['system'], n:'灵气复苏加毒舌主角，靠收集别人的负面情绪变强，笑点密集。' },
+  { t:'夜的命名术', a:'会说话的肘子', g:{urban:2, scifi:2}, st:['fast'], mc:'scheming', f:[], n:'在现实世界和赛博朋克风的里世界之间来回穿越，节奏快、反转多。' },
+  { t:'全球高武', a:'老鹰吃小鸡', g:{urban:3, xuanhuan:1}, st:['fast','simple'], mc:'funny', f:[], n:'全民习武的都市高武，修炼数值化，爽点直接。' },
+  { t:'修真聊天群', a:'圣骑士的传说', g:{urban:2, daily:3, xianxia:1}, st:['light'], mc:'funny', f:[], n:'普通大学生误入修真者的聊天群，日常搞笑的代表作。' },
+  { t:'第一序列', a:'会说话的肘子', g:{apoc:3}, st:['fast','group'], mc:'scheming', f:[], n:'废土、壁垒、超凡者，主角带着一群人在末世里搭起自己的秩序。' },
+  { t:'天命之上', a:'风月', g:{apoc:2, eerie:2, urban:1}, st:['hard','dark'], mc:'scheming', f:['complex'], n:'就是你刚问的那本。修车工主角，设定密集，基调偏冷。' },
+  { t:'我们生活在南京', a:'天瑞说符', g:{scifi:3, apoc:2}, st:['light','group'], mc:'hero', f:[], n:'一台无线电连起两个时代的末世科幻，温暖又带刺，篇幅不长。' },
+  { t:'深海余烬', a:'远瞳', g:{eerie:3, apoc:1, western:1}, st:['hard'], mc:'scheming', f:['complex'], n:'主角成了一艘幽灵船的船长，灵界航海加克苏鲁，设定扎实又有温情。' },
+  { t:'诡秘之主', a:'爱潜水的乌贼', g:{eerie:3, western:3, mystery:1}, st:['hard','slow'], mc:'scheming', f:['complex'], n:'蒸汽朋克加克苏鲁，序列与途径体系是设定党的天花板。' },
+  { t:'道诡异仙', a:'狐尾的笔', g:{eerie:3, xianxia:2}, st:['dark'], mc:'ruthless', f:['horror','abuse'], n:'诡异修仙，主角分不清哪边是现实哪边是幻觉，压抑但上头。' },
+  { t:'天启预报', a:'风月', g:{eerie:2, urban:2}, st:['hard'], mc:'funny', f:['complex'], n:'风月的前作，深渊与现代都市，同样设定密集、吐槽满满。' },
+  { t:'神秘复苏', a:'佛前献花', g:{eerie:3, mystery:1}, st:['dark'], mc:'ruthless', f:['horror'], n:'厉鬼复苏的规则类灵异，恐怖氛围很足。' },
+  { t:'我的治愈系游戏', a:'我会修空调', g:{eerie:3, mystery:1, urban:1, infinite:1}, st:['dark'], mc:'hero', f:['horror'], n:'书名治愈，内容一点也不治愈。恐怖游戏和现实交织在一起。' },
+  { t:'无限恐怖', a:'zhttty', g:{infinite:3}, st:['dark','group','hard'], mc:'hero', f:['horror'], n:'无限流的开山之作，主神空间加团队副本。' },
+  { t:'十日终焉', a:'杀虫队队员', g:{infinite:2, mystery:3}, st:['hard','dark'], mc:'scheming', f:['complex'], n:'十天一轮的生死游戏，烧脑悬疑，近几年的爆款。' },
+  { t:'超神机械师', a:'齐佩甲', g:{infinite:2, scifi:2}, st:['fast'], mc:'scheming', f:[], n:'主角穿进自己玩的星际网游，成了一个 NPC，游戏和星际两头爽。' },
+  { t:'全职高手', a:'蝴蝶蓝', g:{infinite:2, daily:1}, st:['group','light'], mc:'hero', f:[], n:'电竞群像。被俱乐部赶走的大神，从网吧重新开始。' },
+  { t:'大奉打更人', a:'卖报小郎君', g:{mystery:3, xianxia:1, history:1}, st:['fast'], mc:'funny', f:['harem'], n:'探案加修仙加官场，主角许七安贱萌好玩，前期的案子很精彩。' },
+  { t:'死在火星上', a:'天瑞说符', g:{scifi:3}, st:['hard','solo','light'], mc:'funny', f:[], n:'一个人被困火星的求生记录，硬核又幽默，篇幅短。' },
+  { t:'黎明之剑', a:'远瞳', g:{western:3, scifi:2}, st:['hard','group'], mc:'scheming', f:[], n:'主角以复活先祖的身份，在剑与魔法的世界里推动工业革命。' },
+  { t:'奥术神座', a:'爱潜水的乌贼', g:{western:3, scifi:1}, st:['hard'], mc:'cautious', f:['complex'], n:'把数学和物理写进魔法体系的西幻。' },
+  { t:'庆余年', a:'猫腻', g:{history:3, mystery:1}, st:['group'], mc:'scheming', f:[], n:'带着现代灵魂在庆国的权谋场里周旋，群像和反转都是经典。' },
+  { t:'赘婿', a:'愤怒的香蕉', g:{history:3}, st:['hard','slow','group'], mc:'scheming', f:[], n:'现代商界大佬穿越成赘婿，从商战一路写到天下大势，文笔老练。' },
+  { t:'临高启明', a:'吹牛者', g:{history:2, scifi:1}, st:['hard','group','slow'], mc:'scheming', f:['complex'], n:'五百名穿越者带着工业体系回到明末，硬核种田基建。' },
+  { t:'雪中悍刀行', a:'烽火戏诸侯', g:{wuxia:3, history:1}, st:['group'], mc:'hero', f:[], n:'北凉世子的江湖与天下，群像和意气都写得漂亮。' },
+  { t:'剑来', a:'烽火戏诸侯', g:{wuxia:2, xianxia:2}, st:['hard','slow','group'], mc:'cautious', f:['complex'], n:'小镇少年陈平安的剑仙之路。慢热，讲道理，后劲很大。' },
+  { t:'将夜', a:'猫腻', g:{wuxia:2, xuanhuan:1}, st:['dark'], mc:'ruthless', f:[], n:'书院、修行，还有宁缺与桑桑的故事。文笔一流，感情线动人。' },
+  { t:'亏成首富从游戏开始', a:'青衫取醉', g:{daily:3, urban:2}, st:['light','simple'], mc:'funny', f:['system'], n:'主角拼命想亏钱，结果越亏越赚。纯轻松搞笑。' },
+  { t:'大医凌然', a:'志鸟村', g:{daily:2, urban:2}, st:['light'], mc:'hero', f:['system'], n:'天才外科医生的成长日常，医疗细节扎实。' }
+];
+
+// 每个维度的满分 = 每题里该维度最高的那个选项之和，用来把原始分换算成 0–1
+const MAX = {};
+Q.forEach(q => {
+  if (q.type === 'multi') return;
+  const best = {};
+  q.opts.forEach(o => { for (const k in o[1]) best[k] = Math.max(best[k] || 0, o[1][k]); });
+  for (const k in best) MAX[k] = (MAX[k] || 0) + best[k];
+});
+
+const KEY = 'wenwei-quiz-v1';
+let answers = new Array(N).fill(null);
+let idx = 0;
+let locked = false;
+const app = document.getElementById('app');
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function cnNum(n){
+  const d = ['','一','二','三','四','五','六','七','八','九'];
+  if (n < 10) return d[n];
+  if (n === 10) return '十';
+  if (n < 20) return '十' + d[n - 10];
+  return d[Math.floor(n / 10)] + '十' + d[n % 10];
+}
+
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify({ answers, idx })); } catch (e) {}
+}
+function restore(data){
+  if (data && Array.isArray(data.answers) && data.answers.length === N) {
+    answers = data.answers;
+    idx = Math.min(Math.max(data.idx | 0, 0), N);
+    return true;
+  }
+  return false;
+}
+function answered(i){
+  const a = answers[i];
+  return Array.isArray(a) ? a.length > 0 : a !== null && a !== undefined;
+}
+
+function render(){
+  locked = false;
+  if (idx >= N) renderResult(); else renderQuestion();
+}
+
+function renderQuestion(){
+  const q = Q[idx];
+  const a = answers[idx];
+  let body = '';
+  if (q.type === 'shelf') {
+    body = '<div class="shelf" role="group" aria-label="书架">' + q.opts.map((o, i) =>
+      `<div class="slot"><button type="button" class="spine" id="o-${idx}-${i}" data-i="${i}" aria-pressed="${a === i}" style="--h:${Math.max(o[3], o[0].length * 17 + 34)}px;--tone:${o[2]}">${o[0]}</button></div>`
+    ).join('') + '</div>' +
+    `<p class="picked">${a === null ? '点一下书脊，把它抽出来。' : '你抽出了<b>《' + q.opts[a][0] + '》</b>。'}</p>`;
+  } else {
+    const sel = i => q.type === 'multi' ? (Array.isArray(a) && a.includes(i)) : a === i;
+    body = '<div class="opts" role="group" aria-label="选项">' + q.opts.map((o, i) =>
+      `<button type="button" class="opt" id="o-${idx}-${i}" data-i="${i}" aria-pressed="${sel(i)}"><span class="mk">${STEMS[i]}</span><span class="tx">${o[0]}</span></button>`
+    ).join('') + '</div>';
+  }
+  let right = '';
+  if (q.type === 'multi') {
+    right = `<button type="button" class="primary" id="go-result" data-act="next" ${answered(idx) ? '' : 'disabled'}>看结果</button>`;
+  } else if (answered(idx)) {
+    right = `<button type="button" class="link" id="go-next" data-act="next">下一章 →</button>`;
+  } else {
+    right = `<span class="hint">${q.type === 'shelf' ? '选完自动翻页' : '选完自动翻页，也可以按数字键'}</span>`;
+  }
+  app.innerHTML = `
+    <section class="chapter" id="chapter" aria-labelledby="ch-title">
+      <div class="meta"><span class="vol">${q.vol}</span><span class="count">${idx + 1} / ${N}</span></div>
+      <div class="bar" aria-hidden="true"><div class="fill" style="width:${(idx / N * 100).toFixed(1)}%"></div></div>
+      <h2 id="ch-title" class="ch-title" tabindex="-1">第${cnNum(idx + 1)}章　${q.ch}</h2>
+      <p class="scene">${q.text}</p>
+      ${body}
+      <div class="nav">
+        <button type="button" class="link" id="go-back" data-act="back" ${idx === 0 ? 'disabled' : ''}>← 上一章</button>
+        ${right}
+      </div>
+    </section>`;
+}
+
+function choose(i){
+  const q = Q[idx];
+  if (q.type === 'multi') {
+    let cur = Array.isArray(answers[idx]) ? answers[idx].slice() : [];
+    if (i === q.none) cur = cur.includes(i) ? [] : [i];
+    else {
+      cur = cur.filter(x => x !== q.none);
+      cur = cur.includes(i) ? cur.filter(x => x !== i) : cur.concat(i).sort((x, y) => x - y);
+    }
+    answers[idx] = cur;
+    save();
+    const keep = document.activeElement && document.activeElement.id;
+    renderQuestion();
+    if (keep) { const el = document.getElementById(keep); if (el) el.focus(); }
+    return;
+  }
+  if (locked) return;
+  locked = true;
+  answers[idx] = i;
+  save();
+  app.querySelectorAll('[data-i]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+  if (q.type === 'shelf') {
+    const p = app.querySelector('.picked');
+    if (p) p.innerHTML = '你抽出了<b>《' + q.opts[i][0] + '》</b>。';
+  }
+  setTimeout(() => go(1), reduceMotion ? 60 : (q.type === 'shelf' ? 520 : 300));
+}
+
+function go(step){
+  idx = Math.min(Math.max(idx + step, 0), N);
+  save();
+  render();
+  const top = app.getBoundingClientRect().top;
+  if (top < 0) app.scrollIntoView({ block:'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+  const h = document.getElementById(idx >= N ? 'res-title' : 'ch-title');
+  if (h) h.focus({ preventScroll:true });
+}
+
+app.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || b.disabled) return;
+  if (b.dataset.i !== undefined) return choose(+b.dataset.i);
+  const act = b.dataset.act;
+  if (act === 'next') go(1);
+  else if (act === 'back') go(-1);
+  else if (act === 'edit') { idx = N - 1; save(); render(); }
+  else if (act === 'restart') { answers = new Array(N).fill(null); idx = 0; save(); render(); window.scrollTo({ top:0 }); }
+  else if (act === 'copy') copyResult(b);
+});
+
+document.addEventListener('keydown', e => {
+  if (idx >= N || e.metaKey || e.ctrlKey || e.altKey) return;
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'textarea' || tag === 'input') return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= Q[idx].opts.length) { e.preventDefault(); choose(n - 1); }
+  else if (e.key === 'ArrowLeft' && idx > 0) go(-1);
+  else if (e.key === 'ArrowRight' && answered(idx) && Q[idx].type !== 'multi') go(1);
+});
+
+/* ---------- 结果 ---------- */
+
+function compute(){
+  const t = {};
+  const bans = new Set();
+  Q.forEach((q, qi) => {
+    const a = answers[qi];
+    if (a === null || a === undefined) return;
+    (Array.isArray(a) ? a : [a]).forEach(i => {
+      const o = q.opts[i];
+      for (const k in o[1]) t[k] = (t[k] || 0) + o[1][k];
+      if (q.type === 'multi' && o[2]) bans.add(o[2]);
+    });
+  });
+  const norm = k => MAX[k] ? Math.min(1, Math.max(0, t[k] || 0) / MAX[k]) : 0;
+  const ratio = p => { const a = norm(p.a), b = norm(p.b); return a + b > 0 ? b / (a + b) : 0.5; };
+  const pick = (prefix, table, fallback) => {
+    let best = null, bv = 0;
+    Object.keys(table).forEach(k => { const v = norm(prefix + k); if (v > bv) { bv = v; best = k; } });
+    return best ? { k:best, v:table[best] } : { k:null, v:fallback };
+  };
+
+  const gRank = GK.map(k => ({ k, p:norm(k) })).sort((x, y) => y.p - x.p);
+  const pairs = PAIRS.map(p => ({ ...p, r:ratio(p) }));
+  const mc  = pick('mc_', MC, ['随缘型','对主角性格没有特别执念。']);
+  const gf  = pick('gf_', GF, ['随缘','没有特别偏好。']);
+  const rom = pick('rom_', ROM, ['随缘','感情线怎么写都行。']);
+  const len = pick('len_', LEN, ['不挑字数','好看就行。']);
+
+  // 阅读人格：取最偏向一侧的口味刻度当形容词
+  let adj = '杂食均衡派', ext = 0.08;
+  pairs.forEach(p => { const e = Math.abs(p.r - 0.5); if (e > ext) { ext = e; adj = p.r > 0.5 ? p.tb : p.ta; } });
+  const g1 = gRank[0].k, g2 = gRank[1].k;
+  const persona = {
+    title:`${G[g1].s}×${G[g2].s} · ${adj}`,
+    seal:[G[g1].seal, G[g2].seal],
+    desc:G[g1].d
+  };
+
+  // 《天命之上》契合度
+  const topP = Math.max(gRank[0].p, 0.01);
+  const ga = norm('apoc'), ge = norm('eerie');
+  const gFit = Math.min(1, (Math.max(ga, ge) + 0.5 * Math.min(ga, ge) + 0.3 * norm('urban')) / (1.3 * topP));
+  const hardR = pairs[2].r, darkR = pairs[1].r;
+  const mcSum = Object.keys(MC).reduce((s, k) => s + norm('mc_' + k), 0);
+  const mcShare = mcSum ? (norm('mc_scheming') + norm('mc_funny')) / mcSum : 0.4;
+  const lenFit = { long:1, any:1, mid:0.6, short:0.2 }[len.k] ?? 0.6;
+  let fit = 0.45 * gFit + 0.25 * ((hardR + darkR) / 2) + 0.15 * Math.min(1, mcShare * 1.6) + 0.15 * lenFit;
+  if (answers[2] === 2) fit += 0.06;
+  if (bans.has('complex')) fit -= 0.2;
+  if (bans.has('horror')) fit -= 0.08;
+  if (bans.has('slow')) fit -= 0.06;
+  fit = Math.min(0.97, Math.max(0.05, fit));
+  const reasons = [];
+  if (gFit >= 0.7) reasons.push([1, '末世和诡异是它的底色，正好是你偏爱的题材。']);
+  else if (gFit < 0.4) reasons.push([0, '它以末世、诡异为主，不在你最偏爱的题材里。']);
+  else reasons.push([1, '题材和你的口味有一部分重叠。']);
+  if (hardR >= 0.58) reasons.push([1, '设定密集、体系复杂，你会读得很过瘾。']);
+  else if (hardR < 0.42) reasons.push([0, '设定很多，前期可能读得有点累。']);
+  if (darkR >= 0.58) reasons.push([1, '基调冷峻偏暗，你吃得下。']);
+  else if (darkR < 0.42) reasons.push([0, '基调偏暗，可能比你想要的沉重。']);
+  if (mcShare >= 0.45) reasons.push([1, '主角“我只是个修车的”那种反差，对得上你喜欢的腹黑、吐槽型主角。']);
+  if (len.k === 'short') reasons.push([0, '已经四百多万字还在连载，对你来说可能太长。']);
+  else if (len.k === 'long') reasons.push([1, '四百多万字还在连载，够你追很久。']);
+  if (bans.has('complex')) reasons.push([0, '你把“设定太复杂”列为雷点，这本恰好设定很重。']);
+  if (answers[2] === 2) reasons.push([1, '你在第三章选的那个开头，就来自它的简介。']);
+  const verdict = fit >= 0.72 ? '很对你胃口，可以直接开读。'
+    : fit >= 0.55 ? '值得一试，先读前 30 章再决定。'
+    : fit >= 0.4 ? '有一部分合口味，可以放进待读清单。'
+    : '可能不太是你的菜。';
+
+  // 推荐书目
+  const traitR = {};
+  pairs.forEach(p => { traitR[p.b] = p.r; traitR[p.a] = 1 - p.r; });
+  const scored = BOOKS.filter(b =>
+    !(bans.has('harem') && b.f.includes('harem')) &&
+    !(bans.has('horror') && b.f.includes('horror')) &&
+    !(bans.has('system') && b.f.includes('system'))
+  ).map(b => {
+    let s = 0;
+    for (const k in b.g) s += b.g[k] * norm(k);
+    b.st.forEach(x => { s += (traitR[x] - 0.5) * 0.6; });
+    if (b.mc === mc.k) s += 0.4;
+    if (bans.has('complex') && b.f.includes('complex')) s -= 1.5;
+    if (bans.has('slow') && b.st.includes('slow')) s -= 0.8;
+    if (bans.has('abuse') && b.f.includes('abuse')) s -= 0.8;
+    const top3 = gRank.slice(0, 3).map(x => x.k);
+    const why = Object.keys(b.g).filter(k => top3.includes(k)).map(k => G[k].s)
+      .concat(b.st.filter(x => traitR[x] > 0.58).map(x => TRAIT[x]))
+      .concat(b.mc === mc.k && mc.k ? [MC[mc.k][0]] : []);
+    return { b, s, why };
+  }).sort((x, y) => y.s - x.s);
+  const books = [], perAuthor = {};
+  for (const x of scored) {
+    if ((perAuthor[x.b.a] || 0) >= 2) continue;
+    perAuthor[x.b.a] = (perAuthor[x.b.a] || 0) + 1;
+    books.push(x);
+    if (books.length === 6) break;
+  }
+
+  return { norm, gRank, pairs, mc, gf, rom, len, bans, persona, fit:{ pct:Math.round(fit * 100), verdict, reasons }, books };
+}
+
+function pairLabel(p){
+  return p.r > 0.58 ? '偏' + p.lb : p.r < 0.42 ? '偏' + p.la : '两边都行';
+}
+
+function resultText(R){
+  const ans = answers.map((a, i) => (i + 1) + (Array.isArray(a) ? '[' + a.map(j => STEMS[j]).join('') + ']' : STEMS[a])).join(' ');
+  return [
+    '【网文口味测试结果】',
+    '阅读人格：' + R.persona.title,
+    '题材契合度：' + R.gRank.slice(0, 5).map(x => G[x.k].n + ' ' + Math.round(x.p * 100) + '%').join('、'),
+    '口味刻度：' + R.pairs.map(p => p.la + '/' + p.lb + '：' + pairLabel(p)).join('；'),
+    '主角偏好：' + R.mc.v[0] + '；金手指：' + R.gf.v[0] + '；感情线：' + R.rom.v[0] + '；篇幅：' + R.len.v[0],
+    '雷点：' + (R.bans.size ? [...R.bans].map(b => BAN[b]).join('、') : '无'),
+    '《天命之上》契合度：' + R.fit.pct + '%',
+    '推荐：' + R.books.map(x => '《' + x.b.t + '》').join(''),
+    '答题记录：' + ans
+  ].join('\n');
+}
+
+function renderResult(){
+  const R = compute();
+  const genreRows = R.gRank.map((x, i) => {
+    const pc = Math.round(x.p * 100);
+    return `<div class="g-row${i < 3 ? ' top' : ''}"><span class="nm">${G[x.k].n}</span><div class="g-track"><div class="g-fill" style="width:${Math.max(pc, 1)}%"></div></div><span class="pc">${pc}%</span></div>`;
+  }).join('');
+  const meterRows = R.pairs.map(p => {
+    const r = p.r;
+    return `<div class="m-row" aria-label="${p.la}与${p.lb}之间：${pairLabel(p)}">
+      <span class="l${r < 0.42 ? ' on' : ''}">${p.la}</span>
+      <div class="m-track"><span class="m-dot" style="left:${(r * 100).toFixed(1)}%"></span></div>
+      <span class="r${r > 0.58 ? ' on' : ''}">${p.lb}</span></div>`;
+  }).join('');
+  const bans = R.bans.size ? [...R.bans].map(b => BAN[b]).join('、') : '没有，很杂食';
+  const bookRows = R.books.map(x => `
+    <article class="book">
+      <div class="hd"><span class="tt">《${x.b.t}》</span><span class="au">${x.b.a}</span></div>
+      <p>${x.b.n}</p>
+      ${x.why.length ? `<span class="why">对上你的：${x.why.slice(0, 4).join(' · ')}</span>` : ''}
+    </article>`).join('');
+  const text = resultText(R);
+
+  app.innerHTML = `
+    <section class="result">
+      <div class="verdict">
+        <div class="seal" aria-hidden="true"><span>${R.persona.seal[0]}<br>${R.persona.seal[1]}</span></div>
+        <div class="persona">
+          <div class="label">你的阅读命格</div>
+          <h2 id="res-title" tabindex="-1">${R.persona.title}</h2>
+          <p>${R.persona.desc}</p>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h3>题材契合度</h3>
+        <div class="genres">${genreRows}</div>
+        <p class="note">100% 表示每一章都选了最贴近这个题材的选项。前三名标红。</p>
+      </div>
+
+      <div class="sec">
+        <h3>口味刻度</h3>
+        <div class="meters">${meterRows}</div>
+      </div>
+
+      <div class="sec">
+        <h3>你的偏好</h3>
+        <div class="prefs">
+          <div class="pref"><div class="k">主角</div><div class="v">${R.mc.v[0]}</div><div class="s">${R.mc.v[1]}</div></div>
+          <div class="pref"><div class="k">金手指</div><div class="v">${R.gf.v[0]}</div><div class="s">${R.gf.v[1]}</div></div>
+          <div class="pref"><div class="k">感情线</div><div class="v">${R.rom.v[0]}</div><div class="s">${R.rom.v[1]}</div></div>
+          <div class="pref"><div class="k">篇幅</div><div class="v">${R.len.v[0]}</div><div class="s">${R.len.v[1]}</div></div>
+          <div class="pref wide"><div class="k">雷点</div><div class="v">${bans}</div></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h3>《天命之上》合你胃口吗</h3>
+        <div class="tm">
+          <div class="num">${R.fit.pct}<small>%</small></div>
+          <div>
+            <p class="vd">${R.fit.verdict}</p>
+            <ul>${R.fit.reasons.map(r => `<li class="${r[0] ? '' : 'neg'}">${r[1]}</li>`).join('')}</ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h3>按你的口味，可以试试</h3>
+        <div class="books">${bookRows}</div>
+        <p class="note">书单按你的题材、口味和雷点自动排出，只是起点。把结果复制回对话，可以让 Claude 帮你细挑。</p>
+      </div>
+
+      <div class="sec">
+        <div class="actions">
+          <button type="button" class="primary" id="copy" data-act="copy">复制结果</button>
+          <button type="button" class="ghost" id="edit" data-act="edit">回去改答案</button>
+          <button type="button" class="ghost" id="restart" data-act="restart">重新测一次</button>
+          <span class="toast" id="toast" role="status"></span>
+        </div>
+        <textarea class="copybox" id="copybox" readonly hidden aria-label="结果文本">${text}</textarea>
+      </div>
+    </section>`;
+}
+
+async function copyResult(btn){
+  const box = document.getElementById('copybox');
+  const toast = document.getElementById('toast');
+  try {
+    await navigator.clipboard.writeText(box.value);
+    toast.textContent = '已复制，粘贴到对话里发给 Claude 就行。';
+  } catch (e) {
+    box.hidden = false;
+    box.focus();
+    box.select();
+    toast.textContent = '浏览器没让自动复制，文本已选中，手动复制一下。';
+  }
+}
+
+function start(data){
+  if (!restore(data)) {
+    try { restore(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch (e) {}
+  }
+  render();
+}
+window.claude?.hot?.snapshot?.(() => ({ answers, idx }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
