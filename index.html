@@ -364,6 +364,15 @@ ul.list{list-style:none}
 .t3{grid-template-columns:minmax(0,1fr) repeat(3,58px)}
 .t2{grid-template-columns:minmax(0,1fr) repeat(2,74px)}
 .t3 .name,.t2 .name{font-size:.95rem}
+/* nombres largos (Jägermeister, nombres en chino con marcas) parten linea en vez de salirse */
+.name,.dish-name{overflow-wrap:anywhere}
+/* moviles muy estrechos (320-359 px): columnas de precio un poco mas finas para dejar sitio al nombre */
+@media screen and (max-width:359px){
+  .t3{grid-template-columns:minmax(0,1fr) repeat(3,52px);gap:3px;padding-left:12px;padding-right:8px}
+  .t2{grid-template-columns:minmax(0,1fr) repeat(2,64px);padding-left:12px;padding-right:8px}
+  .t3 .name,.t2 .name{font-size:.88rem}
+  .list .head .c{font-size:.58rem;letter-spacing:.02em}
+}
 .c{
   text-align:center;font-family:'Fraunces',serif;font-weight:600;color:var(--price);font-size:.98rem;
   padding:4px 0;border-radius:10px;font-variant-numeric:tabular-nums;
@@ -625,7 +634,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   <nav>
     <div class="scroller">
         <a href="#tapas" data-target="tapas" data-ca="Tapes" data-en="Tapas" data-fr="Tapas" data-zh="小吃">Tapas</a>
-        <a href="#combinados" data-target="combinados" data-ca="Combinats" data-en="Combo plates" data-fr="Assiettes" data-zh="套餐">Combinados</a>
+        <a href="#combinados" data-target="combinados" data-ca="Combinats" data-en="Combo plates" data-fr="Plats combinés" data-zh="套餐">Combinados</a>
         <a href="#china" data-target="china" data-ca="Menjar xinès" data-en="Chinese food" data-fr="Cuisine chinoise" data-zh="中餐">Comida china</a>
         <a href="#bocadillos" data-target="bocadillos" data-ca="Entrepans" data-en="Sandwiches" data-fr="Sandwichs" data-zh="三明治">Bocadillos</a>
         <a href="#vinos" data-target="vinos" data-ca="Vins i caves" data-en="Wine &amp; cava" data-fr="Vins &amp; cava" data-zh="葡萄酒">Vinos &amp; cavas</a>
@@ -659,7 +668,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">6,50&nbsp;€</span>
+          <span class="price">6,80&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -667,11 +676,11 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
         <span class="dish-body">
           <span class="dish-info">
             <span class="dish-titles">
-              <span class="dish-name" data-ca="Olives farcides" data-en="Stuffed olives" data-fr="Olives farcies" data-zh="酿橄榄">Olivas rellenas</span>
+              <span class="dish-name" data-ca="Olives farcides" data-en="Stuffed olives" data-fr="Olives farcies" data-zh="夹心橄榄">Olivas rellenas</span>
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">2,40&nbsp;€</span>
+          <span class="price">2,50&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -679,12 +688,12 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
         <span class="dish-body">
           <span class="dish-info">
             <span class="dish-titles">
-              <span class="dish-name" data-ca="Seitons en vinagre" data-en="Anchovies in vinegar" data-fr="Anchois au vinaigre" data-zh="醋渍鳀鱼">Boquerones en vinagre</span>
+              <span class="dish-name" data-ca="Seitons en vinagre" data-en="Boquerones (anchovies in vinegar)" data-fr="Anchois marinés au vinaigre" data-zh="醋腌鳀鱼">Boquerones en vinagre</span>
               <span class="dish-units">10 ud.</span>
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">4,80&nbsp;€</span>
+          <span class="price">5,10&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -696,7 +705,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">7,90&nbsp;€</span>
+          <span class="price">8,20&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -704,11 +713,11 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
         <span class="dish-body">
           <span class="dish-info">
             <span class="dish-titles">
-              <span class="dish-name" data-ca="Patates fregides" data-en="French fries" data-fr="Frites" data-zh="炸薯条">Patatas fritas</span>
+              <span class="dish-name" data-ca="Patates fregides" data-en="Fries" data-fr="Frites" data-zh="炸薯条">Patatas fritas</span>
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">4,40&nbsp;€</span>
+          <span class="price">4,70&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -716,11 +725,11 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
         <span class="dish-body">
           <span class="dish-info">
             <span class="dish-titles">
-              <span class="dish-name" data-ca="Patates braves" data-en="Patatas bravas (potatoes, spicy sauce)" data-fr="Patatas bravas (pommes de terre, sauce piquante)" data-zh="辣酱土豆块">Patatas bravas</span>
+              <span class="dish-name" data-ca="Patates braves" data-en="Patatas bravas (fried potatoes, spicy sauce)" data-fr="Patatas bravas (pommes de terre frites, sauce piquante)" data-zh="辣酱炸土豆块">Patatas bravas</span>
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">5,50&nbsp;€</span>
+          <span class="price">5,80&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -728,11 +737,11 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
         <span class="dish-body">
           <span class="dish-info">
             <span class="dish-titles">
-              <span class="dish-name" data-ca="Pinxos moruns" data-en="Moorish-style skewers" data-fr="Brochettes épicées (pinchos morunos)" data-zh="摩尔风味烤肉串">Pinchos morunos</span>
+              <span class="dish-name" data-ca="Pinxos moruns" data-en="Pinchos morunos (Moorish pork skewers)" data-fr="Pinchos morunos (brochettes de porc épicées)" data-zh="西班牙香料烤肉串">Pinchos morunos</span>
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">6,20&nbsp;€</span>
+          <span class="price">6,50&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -744,7 +753,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">7,30&nbsp;€</span>
+          <span class="price">7,60&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -752,11 +761,11 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
         <span class="dish-body">
           <span class="dish-info">
             <span class="dish-titles">
-              <span class="dish-name" data-ca="Tripa" data-en="Tripe stew (callos)" data-fr="Tripes en sauce (callos)" data-zh="西班牙炖牛肚">Callos</span>
+              <span class="dish-name" data-ca="Tripa" data-en="Callos (Spanish tripe stew)" data-fr="Callos (tripes à l’espagnole)" data-zh="西班牙炖牛肚">Callos</span>
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">6,50&nbsp;€</span>
+          <span class="price">6,80&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -768,7 +777,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">6,50&nbsp;€</span>
+          <span class="price">6,80&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -776,12 +785,12 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
         <span class="dish-body">
           <span class="dish-info">
             <span class="dish-titles">
-              <span class="dish-name" data-ca="Croquetes" data-en="Croquettes" data-fr="Croquettes" data-zh="西班牙炸丸子">Croquetas</span>
+              <span class="dish-name" data-ca="Croquetes" data-en="Croquettes" data-fr="Croquettes" data-zh="西班牙可乐饼">Croquetas</span>
               <span class="dish-units">8 ud.</span>
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">5,80&nbsp;€</span>
+          <span class="price">6,10&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -789,11 +798,11 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
         <span class="dish-body">
           <span class="dish-info">
             <span class="dish-titles">
-              <span class="dish-name" data-ca="Morro de porc" data-en="Pork snout" data-fr="Museau de porc" data-zh="猪拱嘴">Morros</span>
+              <span class="dish-name" data-ca="Morro de porc" data-en="Pig’s snout" data-fr="Museau de porc" data-zh="猪嘴肉">Morros</span>
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">6,20&nbsp;€</span>
+          <span class="price">6,50&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -806,7 +815,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">6,20&nbsp;€</span>
+          <span class="price">6,50&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -819,7 +828,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">6,30&nbsp;€</span>
+          <span class="price">6,60&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -827,12 +836,12 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
         <span class="dish-body">
           <span class="dish-info">
             <span class="dish-titles">
-              <span class="dish-name" data-ca="Calamars a la romana" data-en="Battered squid rings" data-fr="Calamars à la romaine" data-zh="炸鱿鱼圈">Calamares a la romana</span>
+              <span class="dish-name" data-ca="Calamars a la romana" data-en="Fried calamari (squid rings)" data-fr="Calamars à la romaine" data-zh="炸鱿鱼圈">Calamares a la romana</span>
               <span class="dish-units">8 ud.</span>
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">7,30&nbsp;€</span>
+          <span class="price">7,60&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -840,12 +849,12 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
         <span class="dish-body">
           <span class="dish-info">
             <span class="dish-titles">
-              <span class="dish-name" data-ca="Gambó a la planxa" data-en="Grilled king prawns" data-fr="Gambas à la plancha" data-zh="铁板烤大虾">Gambon a la plancha</span>
+              <span class="dish-name" data-ca="Gambó a la planxa" data-en="Grilled king prawns" data-fr="Gambas à la plancha" data-zh="铁板煎大虾">Gambon a la plancha</span>
               <span class="dish-units">6 ud.</span>
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">7,90&nbsp;€</span>
+          <span class="price">7,80&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -857,7 +866,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">7,10&nbsp;€</span>
+          <span class="price">7,40&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -865,12 +874,12 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
         <span class="dish-body">
           <span class="dish-info">
             <span class="dish-titles">
-              <span class="dish-name" data-ca="Rotlle de primavera" data-en="Spring rolls" data-fr="Nems (rouleaux impériaux)" data-zh="春卷">Rollo primavera</span>
+              <span class="dish-name" data-ca="Rotlle de primavera" data-en="Spring rolls" data-fr="Rouleaux impériaux (nems)" data-zh="春卷">Rollo primavera</span>
               <span class="dish-units">10 ud.</span>
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">4,40&nbsp;€</span>
+          <span class="price">4,70&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -878,11 +887,11 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
         <span class="dish-body">
           <span class="dish-info">
             <span class="dish-titles">
-              <span class="dish-name" data-ca="Cotna de porc fregida" data-en="Crispy pork belly (Soria)" data-fr="Poitrine de porc croustillante (Soria)" data-zh="索里亚脆炸五花肉">Torrezno de Soria</span>
+              <span class="dish-name" data-ca="Cotna de porc fregida" data-en="Torrezno de Soria (crispy fried pork belly)" data-fr="Torrezno de Soria (poitrine de porc croustillante)" data-zh="索里亚脆皮五花肉">Torrezno de Soria</span>
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">7,90&nbsp;€</span>
+          <span class="price">8,20&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -890,12 +899,12 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
         <span class="dish-body">
           <span class="dish-info">
             <span class="dish-titles">
-              <span class="dish-name" data-ca="Tires de pollastre" data-en="Chicken strips" data-fr="Aiguillettes de poulet" data-zh="鸡柳">Tiras de pollo</span>
+              <span class="dish-name" data-ca="Tires de pollastre" data-en="Chicken strips" data-fr="Lanières de poulet" data-zh="炸鸡柳">Tiras de pollo</span>
               <span class="dish-units">10 ud.</span>
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">6,90&nbsp;€</span>
+          <span class="price">7,20&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -907,7 +916,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">6,00&nbsp;€</span>
+          <span class="price">6,30&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -915,12 +924,12 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
         <span class="dish-body">
           <span class="dish-info">
             <span class="dish-titles">
-              <span class="dish-name" data-ca="Tempura de llagostí" data-en="Prawn tempura" data-fr="Tempura de crevettes" data-zh="天妇罗虾">Tempura de langostino</span>
+              <span class="dish-name" data-ca="Tempura de llagostí" data-en="Prawn tempura" data-fr="Tempura de crevettes" data-zh="天妇罗炸虾">Tempura de langostino</span>
               <span class="dish-units">5 ud.</span>
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">7,50&nbsp;€</span>
+          <span class="price">7,80&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -928,11 +937,11 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
         <span class="dish-body">
           <span class="dish-info">
             <span class="dish-titles">
-              <span class="dish-name" data-ca="Caçó en adob" data-en="Marinated fried dogfish" data-fr="Chien de mer mariné et frit" data-zh="腌炸鲨鱼块">Cazón en adobo</span>
+              <span class="dish-name" data-ca="Caçó en adob" data-en="Cazón en adobo (marinated fried dogfish)" data-fr="Cazón en adobo (chien de mer mariné et frit)" data-zh="腌炸鲨鱼块">Cazón en adobo</span>
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">8,50&nbsp;€</span>
+          <span class="price">8,80&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -945,94 +954,94 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">6,80&nbsp;€</span>
+          <span class="price">7,10&nbsp;€</span>
         </span>
       </li>
       </ul>
     </section>
 
     <section id="combinados">
-      <div class="sec-head"><div class="num">II</div><h2 data-ca="Plats combinats" data-en="Combo plates" data-fr="Assiettes composées" data-zh="套餐">Platos combinados</h2><div class="rule"></div></div>
+      <div class="sec-head"><div class="num">II</div><h2 data-ca="Plats combinats" data-en="Combo plates" data-fr="Plats combinés" data-zh="套餐">Platos combinados</h2><div class="rule"></div></div>
       <ul class="list">
       <li class="row reveal">
         <span class="name" data-ca="Salsitxes amb patates o amanida" data-en="Sausages + fries or salad" data-fr="Saucisses + frites ou salade" data-zh="香肠 + 薯条或沙拉">Salchichas + patatas o ensalada</span>
         <span class="leader"></span>
-        <span class="price">6,80&nbsp;€</span>
+        <span class="price">7,10&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Frankfurt (2) amb patates o amanida" data-en="Frankfurters (2) + fries or salad" data-fr="Saucisses de Francfort (2) + frites ou salade" data-zh="法兰克福香肠（2根）+ 薯条或沙拉">Frankfurt (2) + patatas o ensalada</span>
         <span class="leader"></span>
-        <span class="price">7,50&nbsp;€</span>
+        <span class="price">7,80&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Hamburguesa amb ou i patates o amanida" data-en="Burger patty + egg + fries or salad" data-fr="Steak haché + œuf + frites ou salade" data-zh="汉堡肉饼 + 鸡蛋 + 薯条或沙拉">Hamburguesa + huevo + patatas o ensalada</span>
         <span class="leader"></span>
-        <span class="price">7,80&nbsp;€</span>
+        <span class="price">8,10&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Llom amb patates i ou o amanida" data-en="Pork loin + fries + egg or salad" data-fr="Longe de porc + frites + œuf ou salade" data-zh="猪里脊 + 薯条 + 鸡蛋或沙拉">Lomo + patatas + huevo o ensalada</span>
         <span class="leader"></span>
-        <span class="price">6,90&nbsp;€</span>
+        <span class="price">7,20&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Pollastre amb patates o amanida" data-en="Chicken + fries or salad" data-fr="Poulet + frites ou salade" data-zh="鸡肉 + 薯条或沙拉">Pollo + patatas o ensalada</span>
         <span class="leader"></span>
-        <span class="price">7,00&nbsp;€</span>
+        <span class="price">7,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Bacó, frankfurt i ou amb patates o amanida" data-en="Bacon + frankfurter + egg + fries or salad" data-fr="Bacon + saucisse de Francfort + œuf + frites ou salade" data-zh="培根 + 法兰克福香肠 + 鸡蛋 + 薯条或沙拉">Bacon + frankfurt + huevo + patatas o ensalada</span>
         <span class="leader"></span>
-        <span class="price">8,20&nbsp;€</span>
+        <span class="price">8,50&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Pinxo amb patates o amanida" data-en="Skewer + fries or salad" data-fr="Brochette + frites ou salade" data-zh="肉串 + 薯条或沙拉">Pincho + patatas o ensalada</span>
+        <span class="name" data-ca="Pinxo amb patates o amanida" data-en="Meat skewer + fries or salad" data-fr="Brochette de viande + frites ou salade" data-zh="烤肉串 + 薯条或沙拉">Pincho + patatas o ensalada</span>
         <span class="leader"></span>
-        <span class="price">8,20&nbsp;€</span>
+        <span class="price">8,50&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Potes de calamar amb patates o amanida" data-en="Squid tentacles + fries or salad" data-fr="Tentacules de calmar + frites ou salade" data-zh="炸鱿鱼须 + 薯条或沙拉">Rejos + patatas o ensalada</span>
         <span class="leader"></span>
-        <span class="price">9,30&nbsp;€</span>
+        <span class="price">9,60&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Calamars amb patates o amanida" data-en="Squid rings + fries or salad" data-fr="Calamars + frites ou salade" data-zh="炸鱿鱼圈 + 薯条或沙拉">Calamares + patatas o ensalada</span>
+        <span class="name" data-ca="Calamars amb patates o amanida" data-en="Fried calamari + fries or salad" data-fr="Calamars + frites ou salade" data-zh="炸鱿鱼圈 + 薯条或沙拉">Calamares + patatas o ensalada</span>
         <span class="leader"></span>
-        <span class="price">9,30&nbsp;€</span>
+        <span class="price">9,60&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Nuggets amb patates o amanida" data-en="Chicken nuggets + fries or salad" data-fr="Nuggets de poulet + frites ou salade" data-zh="鸡块 + 薯条或沙拉">Nuggets + patatas o ensalada</span>
         <span class="leader"></span>
-        <span class="price">8,30&nbsp;€</span>
+        <span class="price">8,60&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Ales de pollastre amb patates o amanida" data-en="Chicken wings + fries or salad" data-fr="Ailes de poulet + frites ou salade" data-zh="鸡翅 + 薯条或沙拉">Alitas + patatas o ensalada</span>
         <span class="leader"></span>
-        <span class="price">8,30&nbsp;€</span>
+        <span class="price">8,60&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Sípia amb patates o amanida" data-en="Fried cuttlefish + fries or salad" data-fr="Seiche frite + frites ou salade" data-zh="炸墨鱼 + 薯条或沙拉">Chocos + patatas o ensalada</span>
         <span class="leader"></span>
+        <span class="price">9,40&nbsp;€</span>
+      </li>
+      <li class="row reveal">
+        <span class="name" data-ca="Hamburguesa completa amb patates" data-en="Burger with all the toppings + fries" data-fr="Burger garni + frites" data-zh="全料汉堡 + 薯条">Hamburguesa completa + patatas</span>
+        <span class="leader"></span>
         <span class="price">9,10&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Hamburguesa completa amb patates" data-en="Deluxe burger + fries" data-fr="Burger complet + frites" data-zh="豪华汉堡 + 薯条">Hamburguesa completa + patatas</span>
+        <span class="name" data-ca="Tires de pollastre amb patates o amanida" data-en="Chicken strips + fries or salad" data-fr="Lanières de poulet + frites ou salade" data-zh="炸鸡柳 + 薯条或沙拉">Tiras de pollo + patatas o ensalada</span>
         <span class="leader"></span>
-        <span class="price">8,80&nbsp;€</span>
-      </li>
-      <li class="row reveal">
-        <span class="name" data-ca="Tires de pollastre amb patates o amanida" data-en="Chicken strips + fries or salad" data-fr="Aiguillettes de poulet + frites ou salade" data-zh="鸡柳 + 薯条或沙拉">Tiras de pollo + patatas o ensalada</span>
-        <span class="leader"></span>
-        <span class="price">8,80&nbsp;€</span>
+        <span class="price">8,60&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Caçó en adob amb patates o amanida" data-en="Marinated fried dogfish + fries or salad" data-fr="Chien de mer mariné + frites ou salade" data-zh="腌炸鲨鱼块 + 薯条或沙拉">Cazón en adobo + patatas o ensalada</span>
         <span class="leader"></span>
-        <span class="price">10,50&nbsp;€</span>
+        <span class="price">10,80&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="BCD: Frankfurt amb patates" data-en="BCD: Frankfurter + fries" data-fr="BCD : saucisse de Francfort + frites" data-zh="BCD：法兰克福香肠 + 薯条">BCD: Frankfurt + patatas</span>
         <span class="leader"></span>
-        <span class="price">6,50&nbsp;€</span>
+        <span class="price">6,80&nbsp;€</span>
       </li>
       </ul>
     </section>
@@ -1049,7 +1058,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">6,20&nbsp;€</span>
+          <span class="price">6,50&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -1061,7 +1070,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">6,20&nbsp;€</span>
+          <span class="price">6,50&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -1073,7 +1082,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">6,20&nbsp;€</span>
+          <span class="price">6,50&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -1081,12 +1090,12 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
         <span class="dish-body">
           <span class="dish-info">
             <span class="dish-titles">
-              <span class="dish-name" data-ca="Empanadilles" data-en="Dumplings" data-fr="Raviolis chinois" data-zh="煎饺">Empanadillas</span>
+              <span class="dish-name" data-ca="Empanadilles" data-en="Chinese dumplings" data-fr="Raviolis chinois" data-zh="煎饺">Empanadillas</span>
               <span class="dish-units">10 ud.</span>
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">6,50&nbsp;€</span>
+          <span class="price">6,80&nbsp;€</span>
         </span>
       </li>
       <li class="dish reveal">
@@ -1098,115 +1107,115 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
             </span>
           </span>
           <span class="leader"></span>
-          <span class="price">5,00&nbsp;€</span>
+          <span class="price">5,30&nbsp;€</span>
         </span>
       </li>
       </ul>
     </section>
 
     <section id="bocadillos">
-      <div class="sec-head"><div class="num">IV</div><h2 data-ca="Entrepans" data-en="Sandwiches" data-fr="Sandwichs" data-zh="长棍三明治">Bocadillos</h2><div class="rule"></div></div>
-      <p class="sec-note" data-ca="Entrepans petits · només freds o de truita" data-en="Small sandwiches · cold fillings or omelette only" data-fr="Petits sandwichs · uniquement froids ou à l’omelette" data-zh="小份三明治 · 仅限冷食或煎蛋卷">Bocadillos pequeños · solo fríos o de tortilla</p>
+      <div class="sec-head"><div class="num">IV</div><h2 data-ca="Entrepans" data-en="Sandwiches" data-fr="Sandwichs" data-zh="法棍三明治">Bocadillos</h2><div class="rule"></div></div>
+      <p class="sec-note" data-ca="Entrepans petits · només freds o de truita" data-en="Small size only available with cold fillings or omelette" data-fr="Petit format : uniquement froids ou à l’omelette" data-zh="小份只限冷切类或煎蛋">Bocadillos pequeños · solo fríos o de tortilla</p>
       <ul class="list">
       <li class="row reveal">
-        <span class="name" data-ca="Pernil" data-en="Cured ham (serrano)" data-fr="Jambon cru (serrano)" data-zh="西班牙火腿">Jamón</span>
+        <span class="name" data-ca="Pernil" data-en="Serrano ham" data-fr="Jambon serrano" data-zh="塞拉诺火腿">Jamón</span>
         <span class="leader"></span>
-        <span class="price">4,00&nbsp;€</span>
+        <span class="price">4,30&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Fuet" data-en="Fuet (Catalan dry sausage)" data-fr="Fuet (saucisson catalan)" data-zh="Fuet 风干香肠">Fuet</span>
+        <span class="name" data-ca="Fuet" data-en="Fuet (Catalan dry sausage)" data-fr="Fuet (saucisson catalan)" data-zh="加泰罗尼亚风干香肠（Fuet）">Fuet</span>
         <span class="leader"></span>
-        <span class="price">4,00&nbsp;€</span>
+        <span class="price">4,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Formatge" data-en="Cheese" data-fr="Fromage" data-zh="奶酪">Queso</span>
         <span class="leader"></span>
-        <span class="price">4,30&nbsp;€</span>
+        <span class="price">4,60&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Pernil dolç" data-en="Cooked ham" data-fr="Jambon blanc" data-zh="熟火腿">Jamón dulce</span>
         <span class="leader"></span>
-        <span class="price">3,80&nbsp;€</span>
+        <span class="price">4,10&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Xoriço" data-en="Chorizo" data-fr="Chorizo" data-zh="西班牙红椒香肠">Chorizo</span>
-        <span class="leader"></span>
-        <span class="price">4,00&nbsp;€</span>
-      </li>
-      <li class="row reveal">
-        <span class="name" data-ca="Tonyina" data-en="Tuna" data-fr="Thon" data-zh="金枪鱼">Atún</span>
+        <span class="name" data-ca="Xoriço" data-en="Chorizo" data-fr="Chorizo" data-zh="西班牙辣香肠（Chorizo）">Chorizo</span>
         <span class="leader"></span>
         <span class="price">4,30&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Vegetal · tonyina" data-en="Salad sandwich · tuna" data-fr="Crudités · thon" data-zh="蔬菜 · 金枪鱼">Vegetal · atún</span>
+        <span class="name" data-ca="Tonyina" data-en="Tuna" data-fr="Thon" data-zh="金枪鱼">Atún</span>
         <span class="leader"></span>
-        <span class="price">5,50&nbsp;€</span>
+        <span class="price">4,60&nbsp;€</span>
+      </li>
+      <li class="row reveal">
+        <span class="name" data-ca="Vegetal · tonyina" data-en="Salad sandwich · tuna" data-fr="Crudités · thon" data-zh="蔬菜沙拉 · 金枪鱼">Vegetal · atún</span>
+        <span class="leader"></span>
+        <span class="price">5,80&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Serranito" data-en="Serranito (pork loin, ham &amp; green pepper)" data-fr="Serranito (longe de porc, jambon et poivron)" data-zh="Serranito（猪里脊、火腿、青椒）">Serranito</span>
         <span class="leader"></span>
-        <span class="price">6,00&nbsp;€</span>
+        <span class="price">6,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Pollastre" data-en="Chicken" data-fr="Poulet" data-zh="鸡肉">Pollo</span>
         <span class="leader"></span>
-        <span class="price">4,90&nbsp;€</span>
+        <span class="price">5,20&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Bacó" data-en="Bacon" data-fr="Bacon" data-zh="培根">Bacon</span>
         <span class="leader"></span>
-        <span class="price">4,50&nbsp;€</span>
+        <span class="price">4,80&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Salsitxes" data-en="Sausages" data-fr="Saucisses" data-zh="香肠">Salchichas</span>
         <span class="leader"></span>
-        <span class="price">4,00&nbsp;€</span>
+        <span class="price">4,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Llom" data-en="Pork loin" data-fr="Longe de porc" data-zh="猪里脊">Lomo</span>
         <span class="leader"></span>
-        <span class="price">4,50&nbsp;€</span>
+        <span class="price">4,80&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Truita a la francesa" data-en="Plain omelette" data-fr="Omelette nature" data-zh="原味煎蛋卷">Tortilla francesa</span>
+        <span class="name" data-ca="Truita a la francesa" data-en="Plain omelette" data-fr="Omelette nature" data-zh="法式煎蛋卷">Tortilla francesa</span>
         <span class="leader"></span>
-        <span class="price">4,00&nbsp;€</span>
+        <span class="price">4,30&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Pinxos moruns" data-en="Moorish-style skewers" data-fr="Brochettes épicées (pinchos morunos)" data-zh="摩尔风味烤肉串">Pinchos morunos</span>
+        <span class="name" data-ca="Pinxos moruns" data-en="Pinchos morunos (Moorish pork skewers)" data-fr="Pinchos morunos (brochettes de porc épicées)" data-zh="西班牙香料烤肉串">Pinchos morunos</span>
         <span class="leader"></span>
-        <span class="price">5,00&nbsp;€</span>
+        <span class="price">5,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Bikini" data-en="Bikini (toasted ham &amp; cheese)" data-fr="Bikini (croque-monsieur)" data-zh="Bikini（火腿奶酪热压三明治）">Bikini</span>
         <span class="leader"></span>
-        <span class="price">2,90&nbsp;€</span>
+        <span class="price">3,20&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Vegetal · pollastre" data-en="Salad sandwich · chicken" data-fr="Crudités · poulet" data-zh="蔬菜 · 鸡肉">Vegetal · pollo</span>
+        <span class="name" data-ca="Vegetal · pollastre" data-en="Salad sandwich · chicken" data-fr="Crudités · poulet" data-zh="蔬菜沙拉 · 鸡肉">Vegetal · pollo</span>
         <span class="leader"></span>
-        <span class="price">6,00&nbsp;€</span>
+        <span class="price">6,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Hamburguesa" data-en="Burger" data-fr="Hamburger" data-zh="汉堡">Hamburguesa</span>
         <span class="leader"></span>
-        <span class="price">4,50&nbsp;€</span>
+        <span class="price">4,80&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Frankfurt" data-en="Frankfurter" data-fr="Saucisse de Francfort" data-zh="法兰克福香肠">Frankfurt</span>
         <span class="leader"></span>
-        <span class="price">4,50&nbsp;€</span>
+        <span class="price">4,80&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Cansalada" data-en="Pork belly" data-fr="Poitrine de porc" data-zh="五花肉">Panceta</span>
         <span class="leader"></span>
-        <span class="price">4,50&nbsp;€</span>
+        <span class="price">4,80&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Botifarra" data-en="Butifarra (Catalan sausage)" data-fr="Botifarra (saucisse catalane)" data-zh="加泰罗尼亚香肠">Butifarra</span>
+        <span class="name" data-ca="Botifarra" data-en="Butifarra (Catalan sausage)" data-fr="Botifarra (saucisse catalane)" data-zh="加泰罗尼亚香肠（Butifarra）">Butifarra</span>
         <span class="leader"></span>
-        <span class="price">5,80&nbsp;€</span>
+        <span class="price">6,10&nbsp;€</span>
       </li>
       </ul>
       <p class="sec-note" style="margin-top:18px" data-ca="Suplements (preu addicional): enciam, formatge, ceba, pebrot, ou" data-en="Extras (additional charge): lettuce, cheese, onion, pepper, egg" data-fr="Suppléments (payants) : laitue, fromage, oignon, poivron, œuf" data-zh="加料（另收费）：生菜、奶酪、洋葱、青椒、鸡蛋">Suplementos (precio adicional): lechuga, queso, cebolla, pimiento, huevo</p>
@@ -1219,85 +1228,85 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
       <li class="row reveal">
         <span class="name" data-ca="Coto Rioja · ampolla" data-en="Coto Rioja · bottle" data-fr="Coto Rioja · bouteille" data-zh="Coto Rioja · 整瓶">Coto Rioja · botella</span>
         <span class="leader"></span>
-        <span class="price">13,00&nbsp;€</span>
+        <span class="price">14,00&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Coto Rioja · copa" data-en="Coto Rioja · glass" data-fr="Coto Rioja · verre" data-zh="Coto Rioja · 单杯">Coto Rioja · copa</span>
         <span class="leader"></span>
-        <span class="price">2,30&nbsp;€</span>
+        <span class="price">2,40&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Vi de la casa · copa" data-en="House wine · glass" data-fr="Vin de la maison · verre" data-zh="本店葡萄酒 · 单杯">Vino de la casa · copa</span>
         <span class="leader"></span>
-        <span class="price">1,50&nbsp;€</span>
+        <span class="price">1,60&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Moscatell" data-en="Muscatel" data-fr="Muscat" data-zh="麝香葡萄酒">Moscatel</span>
+        <span class="name" data-ca="Moscatell" data-en="Moscatel (sweet wine)" data-fr="Muscat (vin doux)" data-zh="麝香甜葡萄酒">Moscatel</span>
         <span class="leader"></span>
-        <span class="price">1,10&nbsp;€</span>
+        <span class="price">1,20&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Barreja" data-en="Barreja (muscatel &amp; anise)" data-fr="Barreja (muscat et anis)" data-zh="Barreja（麝香葡萄酒兑茴香酒）">Barreja</span>
         <span class="leader"></span>
-        <span class="price">1,20&nbsp;€</span>
+        <span class="price">1,30&nbsp;€</span>
       </li>
       <li class="subhead" data-ca="Blanc" data-en="White wine" data-fr="Vin blanc" data-zh="白葡萄酒">Blanco</li>
       <li class="row reveal">
         <span class="name" data-ca="Cune Verdejo · ampolla" data-en="Cune Verdejo · bottle" data-fr="Cune Verdejo · bouteille" data-zh="Cune Verdejo · 整瓶">Cune Verdejo · botella</span>
         <span class="leader"></span>
-        <span class="price">13,00&nbsp;€</span>
+        <span class="price">14,00&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Cune Verdejo · copa" data-en="Cune Verdejo · glass" data-fr="Cune Verdejo · verre" data-zh="Cune Verdejo · 单杯">Cune Verdejo · copa</span>
         <span class="leader"></span>
-        <span class="price">2,30&nbsp;€</span>
+        <span class="price">2,40&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Coto Rioja · ampolla" data-en="Coto Rioja · bottle" data-fr="Coto Rioja · bouteille" data-zh="Coto Rioja · 整瓶">Coto Rioja · botella</span>
         <span class="leader"></span>
-        <span class="price">12,00&nbsp;€</span>
+        <span class="price">13,00&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Coto Rioja · copa" data-en="Coto Rioja · glass" data-fr="Coto Rioja · verre" data-zh="Coto Rioja · 单杯">Coto Rioja · copa</span>
         <span class="leader"></span>
-        <span class="price">2,20&nbsp;€</span>
+        <span class="price">2,30&nbsp;€</span>
       </li>
-      <li class="subhead" data-ca="Sangria" data-en="Sangria" data-fr="Sangria" data-zh="桑格利亚">Sangría</li>
+      <li class="subhead" data-ca="Sangria" data-en="Sangria" data-fr="Sangria" data-zh="桑格利亚水果酒">Sangría</li>
       <li class="row reveal">
-        <span class="name" data-ca="Gerra de sangria · 1 L" data-en="Jug of sangria · 1 L" data-fr="Pichet de sangria · 1 L" data-zh="桑格利亚 · 1升壶">Jarra de sangría · 1 L</span>
+        <span class="name" data-ca="Gerra de sangria · 1 L" data-en="Pitcher of sangria · 1 L" data-fr="Pichet de sangria · 1 L" data-zh="桑格利亚 · 1升壶">Jarra de sangría · 1 L</span>
         <span class="leader"></span>
-        <span class="price">11,00&nbsp;€</span>
+        <span class="price">12,50&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Gerra de sangria amb cava · 1 L" data-en="Jug of cava sangria · 1 L" data-fr="Pichet de sangria au cava · 1 L" data-zh="卡瓦桑格利亚 · 1升壶">Jarra de sangría con cava · 1 L</span>
+        <span class="name" data-ca="Gerra de sangria amb cava · 1 L" data-en="Pitcher of cava sangria · 1 L" data-fr="Pichet de sangria au cava · 1 L" data-zh="卡瓦桑格利亚 · 1升壶">Jarra de sangría con cava · 1 L</span>
         <span class="leader"></span>
         <span class="price">14,50&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Tinto d'estiu · gerra" data-en="Tinto de verano (red wine &amp; lemonade) · jug" data-fr="Tinto de verano (vin rouge et limonade) · pichet" data-zh="夏日红酒 · 壶">Tinto de verano · jarra</span>
+        <span class="name" data-ca="Tinto d'estiu · gerra" data-en="Tinto de verano (red wine &amp; lemonade) · jug" data-fr="Tinto de verano (vin rouge et limonade) · pichet" data-zh="夏日红酒（红酒兑柠檬汽水）· 壶">Tinto de verano · jarra</span>
         <span class="leader"></span>
-        <span class="price">3,80&nbsp;€</span>
+        <span class="price">3,90&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Tinto d'estiu · ampolla" data-en="Tinto de verano (red wine &amp; lemonade) · bottle" data-fr="Tinto de verano (vin rouge et limonade) · bouteille" data-zh="夏日红酒 · 瓶装">Tinto de verano · botella</span>
-        <span class="leader"></span>
-        <span class="price">2,20&nbsp;€</span>
-      </li>
-      <li class="row reveal">
-        <span class="name" data-ca="Tinto d'estiu · tub" data-en="Tinto de verano (red wine &amp; lemonade) · tall glass" data-fr="Tinto de verano (vin rouge et limonade) · verre long" data-zh="夏日红酒 · 高杯">Tinto de verano · tubo</span>
+        <span class="name" data-ca="Tinto d'estiu · ampolla" data-en="Tinto de verano (red wine &amp; lemonade) · bottle" data-fr="Tinto de verano (vin rouge et limonade) · bouteille" data-zh="夏日红酒（红酒兑柠檬汽水）· 瓶装">Tinto de verano · botella</span>
         <span class="leader"></span>
         <span class="price">2,30&nbsp;€</span>
       </li>
+      <li class="row reveal">
+        <span class="name" data-ca="Tinto d'estiu · tub" data-en="Tinto de verano (red wine &amp; lemonade) · tall glass" data-fr="Tinto de verano (vin rouge et limonade) · verre long" data-zh="夏日红酒（红酒兑柠檬汽水）· 高杯">Tinto de verano · tubo</span>
+        <span class="leader"></span>
+        <span class="price">2,40&nbsp;€</span>
+      </li>
       <li class="subhead" data-ca="Vermut" data-en="Vermouth" data-fr="Vermouth" data-zh="味美思">Vermut</li>
       <li class="row reveal">
-        <span class="name" data-ca="Martini · negre, blanc i mixt" data-en="Martini · red, white or mixed" data-fr="Martini · rouge, blanc ou mixte" data-zh="马提尼 · 红、白或混合">Martini · negro, blanco y mixto</span>
+        <span class="name" data-ca="Martini · negre, blanc i mixt" data-en="Martini · red, white or mixed" data-fr="Martini · rouge, blanc ou mixte" data-zh="马天尼 · 红、白或混合">Martini · negro, blanco y mixto</span>
         <span class="leader"></span>
-        <span class="price">3,40&nbsp;€</span>
+        <span class="price">3,50&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="De la casa · negre, blanc i mixt" data-en="House vermouth · red, white or mixed" data-fr="Vermouth maison · rouge, blanc ou mixte" data-zh="本店味美思 · 红、白或混合">De la casa · negro, blanco y mixto</span>
         <span class="leader"></span>
-        <span class="price">2,50&nbsp;€</span>
+        <span class="price">2,60&nbsp;€</span>
       </li>
       </ul>
     </section>
@@ -1308,107 +1317,107 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
       <li class="row reveal">
         <span class="name">San Miguel</span>
         <span class="leader"></span>
-        <span class="price">1,80&nbsp;€</span>
+        <span class="price">1,90&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Damm Tostada · sense alcohol" data-en="Damm Tostada · alcohol-free" data-fr="Damm Tostada · sans alcool" data-zh="Damm Tostada · 无醇">Damm Tostada · sin alcohol</span>
         <span class="leader"></span>
-        <span class="price">2,20&nbsp;€</span>
+        <span class="price">2,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Estrella · quinto" data-en="Estrella · small bottle (20 cl)" data-fr="Estrella · petite bouteille (20 cl)" data-zh="Estrella · 小瓶（20cl）">Estrella · quinto</span>
         <span class="leader"></span>
-        <span class="price">1,70&nbsp;€</span>
+        <span class="price">1,80&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Estrella · mitjana" data-en="Estrella · bottle (33 cl)" data-fr="Estrella · bouteille (33 cl)" data-zh="Estrella · 中瓶（33cl）">Estrella · mediana</span>
         <span class="leader"></span>
-        <span class="price">2,20&nbsp;€</span>
+        <span class="price">2,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Galicia · quinto" data-en="Galicia · small bottle (20 cl)" data-fr="Galicia · petite bouteille (20 cl)" data-zh="Galicia · 小瓶（20cl）">Galicia · quinto</span>
         <span class="leader"></span>
-        <span class="price">1,70&nbsp;€</span>
+        <span class="price">1,80&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Galicia · mitjana" data-en="Galicia · bottle (33 cl)" data-fr="Galicia · bouteille (33 cl)" data-zh="Galicia · 中瓶（33cl）">Galicia · mediana</span>
         <span class="leader"></span>
-        <span class="price">2,10&nbsp;€</span>
+        <span class="price">2,20&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Free Damm · mitjana · sense alcohol" data-en="Free Damm · bottle (33 cl) · alcohol-free" data-fr="Free Damm · bouteille (33 cl) · sans alcool" data-zh="Free Damm · 中瓶（33cl）· 无醇">Free Damm · mediana · sin alcohol</span>
         <span class="leader"></span>
-        <span class="price">2,20&nbsp;€</span>
+        <span class="price">2,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Free Damm · quinto · sense alcohol" data-en="Free Damm · small bottle (20 cl) · alcohol-free" data-fr="Free Damm · petite bouteille (20 cl) · sans alcool" data-zh="Free Damm · 小瓶（20cl）· 无醇">Free Damm · quinto · sin alcohol</span>
         <span class="leader"></span>
-        <span class="price">1,70&nbsp;€</span>
+        <span class="price">1,80&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Free Damm llimona · sense alcohol" data-en="Free Damm lemon · alcohol-free" data-fr="Free Damm citron · sans alcool" data-zh="Free Damm 柠檬味 · 无醇">Free Damm limón · sin alcohol</span>
         <span class="leader"></span>
-        <span class="price">2,20&nbsp;€</span>
+        <span class="price">2,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Shandy o Damm llimona · quinto" data-en="Shandy or Damm Lemon · small bottle (20 cl)" data-fr="Panaché ou Damm citron · petite bouteille (20 cl)" data-zh="Shandy 或 Damm 柠檬味 · 小瓶（20cl）">Shandy o Damm limón · quinto</span>
         <span class="leader"></span>
-        <span class="price">1,70&nbsp;€</span>
+        <span class="price">1,80&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name">Voll-Damm</span>
         <span class="leader"></span>
-        <span class="price">2,40&nbsp;€</span>
+        <span class="price">2,50&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name">Heineken</span>
         <span class="leader"></span>
-        <span class="price">2,20&nbsp;€</span>
+        <span class="price">2,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name">Coronita</span>
         <span class="leader"></span>
+        <span class="price">2,40&nbsp;€</span>
+      </li>
+      <li class="row reveal">
+        <span class="name" data-ca="Copa de cervesa" data-en="Draught beer · glass" data-fr="Bière pression · verre" data-zh="生啤 · 杯装">Copa de cerveza</span>
+        <span class="leader"></span>
         <span class="price">2,30&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Copa de cervesa" data-en="Glass of beer" data-fr="Verre de bière" data-zh="杯装啤酒">Copa de cerveza</span>
+        <span class="name" data-ca="Copa de cervesa · llimona" data-en="Beer with lemon soda · glass" data-fr="Bière panachée au citron · verre" data-zh="柠檬啤酒 · 杯装">Copa de cerveza · limón</span>
         <span class="leader"></span>
-        <span class="price">2,20&nbsp;€</span>
+        <span class="price">2,30&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Copa de cervesa · llimona" data-en="Glass of beer with lemon" data-fr="Verre de bière au citron" data-zh="杯装啤酒 · 柠檬">Copa de cerveza · limón</span>
+        <span class="name" data-ca="Canya petita" data-en="Small draught beer (caña)" data-fr="Petite bière pression" data-zh="小杯生啤">Caña pequeña</span>
         <span class="leader"></span>
-        <span class="price">2,20&nbsp;€</span>
+        <span class="price">2,00&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Canya petita" data-en="Small draught beer" data-fr="Petite bière pression" data-zh="小杯生啤">Caña pequeña</span>
+        <span class="name" data-ca="Gerra" data-en="Draught beer · large mug" data-fr="Bière pression · grande chope" data-zh="大杯扎啤">Jarra</span>
         <span class="leader"></span>
-        <span class="price">1,90&nbsp;€</span>
-      </li>
-      <li class="row reveal">
-        <span class="name" data-ca="Gerra" data-en="Beer mug" data-fr="Chope de bière" data-zh="大杯扎啤">Jarra</span>
-        <span class="leader"></span>
-        <span class="price">4,20&nbsp;€</span>
+        <span class="price">4,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name">Desperados</span>
         <span class="leader"></span>
-        <span class="price">2,30&nbsp;€</span>
+        <span class="price">2,40&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name">Budweiser</span>
         <span class="leader"></span>
-        <span class="price">2,30&nbsp;€</span>
+        <span class="price">2,40&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name">Alhambra</span>
         <span class="leader"></span>
-        <span class="price">2,60&nbsp;€</span>
+        <span class="price">2,70&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name">1906</span>
         <span class="leader"></span>
-        <span class="price">2,60&nbsp;€</span>
+        <span class="price">2,70&nbsp;€</span>
       </li>
       </ul>
     </section>
@@ -1419,132 +1428,132 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
       <li class="row reveal">
         <span class="name" data-ca="Cafè" data-en="Espresso" data-fr="Café expresso" data-zh="意式浓缩咖啡">Café</span>
         <span class="leader"></span>
-        <span class="price">1,20&nbsp;€</span>
+        <span class="price">1,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Tallat" data-en="Cortado (espresso with a dash of milk)" data-fr="Noisette" data-zh="可塔朵（浓缩咖啡加少许牛奶）">Cortado</span>
         <span class="leader"></span>
-        <span class="price">1,40&nbsp;€</span>
+        <span class="price">1,50&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Cafè amb llet" data-en="Coffee with milk" data-fr="Café au lait" data-zh="牛奶咖啡">Café con leche</span>
+        <span class="name" data-ca="Cafè amb llet" data-en="Coffee with milk" data-fr="Café crème" data-zh="牛奶咖啡">Café con leche</span>
         <span class="leader"></span>
-        <span class="price">1,60&nbsp;€</span>
+        <span class="price">1,70&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Cafè americà" data-en="Americano" data-fr="Café allongé" data-zh="美式咖啡">Café americano</span>
         <span class="leader"></span>
-        <span class="price">1,40&nbsp;€</span>
+        <span class="price">1,50&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Caputxino" data-en="Cappuccino" data-fr="Cappuccino" data-zh="卡布奇诺">Capuccino</span>
         <span class="leader"></span>
-        <span class="price">1,80&nbsp;€</span>
+        <span class="price">1,90&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Got de llet" data-en="Glass of milk" data-fr="Verre de lait" data-zh="一杯牛奶">Vaso de leche</span>
         <span class="leader"></span>
-        <span class="price">1,20&nbsp;€</span>
+        <span class="price">1,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Cigaló de conyac" data-en="Carajillo (espresso with brandy)" data-fr="Carajillo (café et brandy)" data-zh="Carajillo（咖啡加白兰地）">Carajillo coñac</span>
         <span class="leader"></span>
-        <span class="price">2,00&nbsp;€</span>
+        <span class="price">2,10&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Cigaló de Magno" data-en="Carajillo with Magno brandy" data-fr="Carajillo au brandy Magno" data-zh="Carajillo（咖啡加 Magno 白兰地）">Carajillo Magno</span>
         <span class="leader"></span>
-        <span class="price">2,20&nbsp;€</span>
+        <span class="price">2,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Cigaló de whisky" data-en="Carajillo with whisky" data-fr="Carajillo au whisky" data-zh="Carajillo（咖啡加威士忌）">Carajillo whisky</span>
         <span class="leader"></span>
-        <span class="price">2,20&nbsp;€</span>
+        <span class="price">2,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Cigaló de Baileys" data-en="Carajillo with Baileys" data-fr="Carajillo au Baileys" data-zh="Carajillo（咖啡加百利甜酒）">Carajillo Baileys</span>
         <span class="leader"></span>
-        <span class="price">2,40&nbsp;€</span>
+        <span class="price">2,50&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Cigaló de rom (Pujol)" data-en="Carajillo with rum (Pujol)" data-fr="Carajillo au rhum (Pujol)" data-zh="Carajillo（咖啡加朗姆酒，Pujol）">Carajillo ron (Pujol)</span>
         <span class="leader"></span>
-        <span class="price">2,00&nbsp;€</span>
+        <span class="price">2,10&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Cigaló de María" data-en="Carajillo María (coffee with liqueur)" data-fr="Carajillo María (café et liqueur)" data-zh="Carajillo（咖啡加 María 利口酒）">Carajillo María</span>
         <span class="leader"></span>
-        <span class="price">2,00&nbsp;€</span>
+        <span class="price">2,10&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Cigaló de crema" data-en="Carajillo with cream liqueur" data-fr="Carajillo à la liqueur de crème" data-zh="Carajillo（咖啡加奶油利口酒）">Carajillo crema</span>
         <span class="leader"></span>
-        <span class="price">2,20&nbsp;€</span>
+        <span class="price">2,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Trifàsic Baileys" data-en="Trifásico (coffee, milk &amp; Baileys)" data-fr="Trifásico (café, lait et Baileys)" data-zh="三层咖啡（咖啡、牛奶、百利甜酒）">Trifásico Baileys</span>
         <span class="leader"></span>
-        <span class="price">2,40&nbsp;€</span>
+        <span class="price">2,50&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Trifàsic whisky" data-en="Trifásico (coffee, milk &amp; whisky)" data-fr="Trifásico (café, lait et whisky)" data-zh="三层咖啡（咖啡、牛奶、威士忌）">Trifásico whisky</span>
         <span class="leader"></span>
-        <span class="price">2,20&nbsp;€</span>
+        <span class="price">2,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Trifàsic María" data-en="Trifásico María (coffee, milk &amp; liqueur)" data-fr="Trifásico María (café, lait et liqueur)" data-zh="三层咖啡（咖啡、牛奶、María 利口酒）">Trifásico María</span>
         <span class="leader"></span>
-        <span class="price">2,10&nbsp;€</span>
+        <span class="price">2,20&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Te roig" data-en="Pu-erh tea (red tea)" data-fr="Thé rouge (pu-erh)" data-zh="普洱茶">Té rojo</span>
+        <span class="name" data-ca="Te roig" data-en="Red tea (pu-erh)" data-fr="Thé rouge (pu-erh)" data-zh="普洱茶">Té rojo</span>
         <span class="leader"></span>
-        <span class="price">1,30&nbsp;€</span>
+        <span class="price">1,40&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Te verd" data-en="Green tea" data-fr="Thé vert" data-zh="绿茶">Té verde</span>
         <span class="leader"></span>
-        <span class="price">1,30&nbsp;€</span>
+        <span class="price">1,40&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Te negre" data-en="Black tea" data-fr="Thé noir" data-zh="红茶">Té negro</span>
         <span class="leader"></span>
-        <span class="price">1,30&nbsp;€</span>
+        <span class="price">1,40&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Poliol menta" data-en="Pennyroyal mint tea" data-fr="Infusion menthe pouliot" data-zh="胡薄荷茶">Poleo menta</span>
+        <span class="name" data-ca="Poliol menta" data-en="Pennyroyal mint tea" data-fr="Infusion menthe pouliot" data-zh="薄荷茶">Poleo menta</span>
         <span class="leader"></span>
-        <span class="price">1,30&nbsp;€</span>
+        <span class="price">1,40&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Camamilla" data-en="Chamomile tea" data-fr="Camomille" data-zh="洋甘菊茶">Manzanilla</span>
         <span class="leader"></span>
-        <span class="price">1,30&nbsp;€</span>
+        <span class="price">1,40&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Fruits del bosc" data-en="Berry infusion" data-fr="Infusion fruits des bois" data-zh="森林莓果茶">Frutos del bosque</span>
+        <span class="name" data-ca="Fruits del bosc" data-en="Berry infusion" data-fr="Infusion fruits des bois" data-zh="莓果茶">Frutos del bosque</span>
         <span class="leader"></span>
-        <span class="price">1,50&nbsp;€</span>
+        <span class="price">1,60&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Til·la" data-en="Linden tea" data-fr="Tilleul" data-zh="椴花茶">Tila</span>
         <span class="leader"></span>
-        <span class="price">1,30&nbsp;€</span>
+        <span class="price">1,40&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Rooibos" data-en="Rooibos" data-fr="Rooibos" data-zh="路易波士茶">Rooibos</span>
         <span class="leader"></span>
-        <span class="price">1,50&nbsp;€</span>
+        <span class="price">1,60&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Infusió de gingebre" data-en="Ginger tea" data-fr="Infusion au gingembre" data-zh="姜茶">Infusión jengibre</span>
         <span class="leader"></span>
-        <span class="price">1,30&nbsp;€</span>
+        <span class="price">1,40&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Colacao (sobre)" data-en="Cola Cao (chocolate milk)" data-fr="Cola Cao (chocolat au lait)" data-zh="巧克力牛奶（Cola Cao）">Colacao (sobre)</span>
+        <span class="name" data-ca="Colacao (sobre)" data-en="ColaCao (chocolate milk)" data-fr="ColaCao (chocolat au lait)" data-zh="巧克力牛奶（ColaCao）">Colacao (sobre)</span>
         <span class="leader"></span>
-        <span class="price">2,30&nbsp;€</span>
+        <span class="price">2,40&nbsp;€</span>
       </li>
       </ul>
     </section>
@@ -1555,92 +1564,92 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
       <li class="row reveal">
         <span class="name" data-ca="Aigua petita · 0,5 L" data-en="Water · small (0.5 L)" data-fr="Eau · petite (0,5 L)" data-zh="矿泉水 · 小瓶（0.5升）">Agua pequeña · 0,5 L</span>
         <span class="leader"></span>
-        <span class="price">1,20&nbsp;€</span>
+        <span class="price">1,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Aigua gran · 1 L" data-en="Water · large (1 L)" data-fr="Eau · grande (1 L)" data-zh="矿泉水 · 大瓶（1升）">Agua grande · 1 L</span>
         <span class="leader"></span>
-        <span class="price">2,10&nbsp;€</span>
+        <span class="price">2,30&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Vichy Catalan" data-en="Vichy Catalán (sparkling water)" data-fr="Vichy Catalán (eau gazeuse)" data-zh="Vichy Catalán（气泡矿泉水）">Vichy Catalán</span>
         <span class="leader"></span>
-        <span class="price">2,10&nbsp;€</span>
+        <span class="price">2,20&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name">Bitter Kas</span>
         <span class="leader"></span>
-        <span class="price">2,10&nbsp;€</span>
+        <span class="price">2,20&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name">Trina</span>
         <span class="leader"></span>
-        <span class="price">2,10&nbsp;€</span>
+        <span class="price">2,20&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Coca-Cola · normal i zero" data-en="Coca-Cola · regular &amp; Zero" data-fr="Coca-Cola · classique et zéro" data-zh="可口可乐 · 原味/零度">Coca-Cola · normal y zero</span>
+        <span class="name" data-ca="Coca-Cola · normal i zero" data-en="Coca-Cola · regular or Zero" data-fr="Coca-Cola · classique ou Zero" data-zh="可口可乐 · 原味/零度">Coca-Cola · normal y zero</span>
         <span class="leader"></span>
-        <span class="price">2,10&nbsp;€</span>
+        <span class="price">2,20&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Fanta · taronja i llimona" data-en="Fanta · orange &amp; lemon" data-fr="Fanta · orange et citron" data-zh="芬达 · 橙味/柠檬味">Fanta · naranja y limón</span>
+        <span class="name" data-ca="Fanta · taronja i llimona" data-en="Fanta · orange or lemon" data-fr="Fanta · orange ou citron" data-zh="芬达 · 橙味/柠檬味">Fanta · naranja y limón</span>
         <span class="leader"></span>
-        <span class="price">2,10&nbsp;€</span>
+        <span class="price">2,20&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Nestea · llimona" data-en="Nestea · lemon" data-fr="Nestea · citron" data-zh="雀巢冰茶 · 柠檬味">Nestea · limón</span>
         <span class="leader"></span>
-        <span class="price">2,10&nbsp;€</span>
+        <span class="price">2,20&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Aquarius · taronja i llimona" data-en="Aquarius · orange &amp; lemon" data-fr="Aquarius · orange et citron" data-zh="Aquarius · 橙味/柠檬味">Aquarius · naranja y limón</span>
+        <span class="name" data-ca="Aquarius · taronja i llimona" data-en="Aquarius · orange or lemon" data-fr="Aquarius · orange ou citron" data-zh="Aquarius 运动饮料 · 橙味/柠檬味">Aquarius · naranja y limón</span>
         <span class="leader"></span>
-        <span class="price">2,10&nbsp;€</span>
+        <span class="price">2,20&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="7up" data-en="7up" data-fr="7up" data-zh="七喜">7up</span>
         <span class="leader"></span>
-        <span class="price">2,10&nbsp;€</span>
+        <span class="price">2,20&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Suc · préssec, pinya i taronja" data-en="Juice · peach, pineapple or orange" data-fr="Jus · pêche, ananas ou orange" data-zh="果汁 · 桃子、菠萝或橙子">Zumo · melocotón, piña y naranja</span>
         <span class="leader"></span>
-        <span class="price">2,00&nbsp;€</span>
+        <span class="price">2,10&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Tònica" data-en="Tonic water" data-fr="Tonic" data-zh="汤力水">Tónica</span>
         <span class="leader"></span>
-        <span class="price">2,10&nbsp;€</span>
+        <span class="price">2,20&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Schweppes llimona" data-en="Schweppes lemon" data-fr="Schweppes citron" data-zh="Schweppes 柠檬汽水">Schweppes limón</span>
+        <span class="name" data-ca="Schweppes llimona" data-en="Schweppes lemon" data-fr="Schweppes citron" data-zh="Schweppes 怡泉柠檬汽水">Schweppes limón</span>
         <span class="leader"></span>
-        <span class="price">2,10&nbsp;€</span>
+        <span class="price">2,20&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Cacaolat" data-en="Cacaolat (chocolate milk)" data-fr="Cacaolat (lait chocolaté)" data-zh="Cacaolat 巧克力奶">Cacaolat</span>
         <span class="leader"></span>
-        <span class="price">2,40&nbsp;€</span>
+        <span class="price">2,50&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Red Bull" data-en="Red Bull" data-fr="Red Bull" data-zh="红牛">Red Bull</span>
         <span class="leader"></span>
-        <span class="price">2,60&nbsp;€</span>
+        <span class="price">2,70&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Colacao (sobre)" data-en="Cola Cao (chocolate milk)" data-fr="Cola Cao (chocolat au lait)" data-zh="巧克力牛奶（Cola Cao）">Colacao (sobre)</span>
+        <span class="name" data-ca="Colacao (sobre)" data-en="ColaCao (chocolate milk)" data-fr="ColaCao (chocolat au lait)" data-zh="巧克力牛奶（ColaCao）">Colacao (sobre)</span>
         <span class="leader"></span>
-        <span class="price">2,30&nbsp;€</span>
+        <span class="price">2,40&nbsp;€</span>
       </li>
       <li class="row reveal">
         <span class="name" data-ca="Coca-Cola, Fanta · ampolla" data-en="Coca-Cola, Fanta · bottle" data-fr="Coca-Cola, Fanta · bouteille" data-zh="可口可乐、芬达 · 瓶装">Coca-Cola, Fanta · botella</span>
         <span class="leader"></span>
-        <span class="price">2,30&nbsp;€</span>
+        <span class="price">2,40&nbsp;€</span>
       </li>
       <li class="row reveal">
-        <span class="name" data-ca="Orxata" data-en="Horchata (tiger nut drink)" data-fr="Horchata (boisson au souchet)" data-zh="油莎豆奶（Horchata）">Horchata</span>
+        <span class="name" data-ca="Orxata" data-en="Horchata (tiger nut milk)" data-fr="Horchata (boisson au souchet)" data-zh="油莎豆奶（Horchata）">Horchata</span>
         <span class="leader"></span>
-        <span class="price">2,10&nbsp;€</span>
+        <span class="price">2,20&nbsp;€</span>
       </li>
       </ul>
     </section>
@@ -1650,107 +1659,107 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
       <ul class="list">
       <li class="t3 head">
         <span class="name"></span>
-        <span class="c" data-ca="Xupito" data-en="Shot" data-fr="Shot" data-zh="小杯">Chupito</span><span class="c" data-ca="Copa" data-en="Glass" data-fr="Verre" data-zh="标准杯">Copa</span><span class="c" data-ca="Tub" data-en="Tall" data-fr="Long" data-zh="高杯">Tubo</span>
+        <span class="c" data-ca="Xupito" data-en="Shot" data-fr="Shot" data-zh="一口杯">Chupito</span><span class="c" data-ca="Copa" data-en="Glass" data-fr="Verre" data-zh="标准杯">Copa</span><span class="c" data-ca="Tub" data-en="Highball" data-fr="Long" data-zh="高杯">Tubo</span>
       </li>
       <li class="t3 reveal">
         <span class="name" data-ca="Whisky" data-en="Whisky" data-fr="Whisky" data-zh="威士忌">Whisky</span>
-        <span class="c">1,90</span><span class="c">2,40</span><span class="c">4,20</span>
+        <span class="c">2,00</span><span class="c">2,50</span><span class="c">4,30</span>
       </li>
       <li class="t3 reveal">
         <span class="name">Jack Daniel&#x27;s</span>
-        <span class="c">3,00</span><span class="c">4,90</span><span class="c">6,10</span>
+        <span class="c">3,10</span><span class="c">5,00</span><span class="c">6,20</span>
       </li>
       <li class="t3 reveal">
         <span class="name">Chivas</span>
-        <span class="c">3,00</span><span class="c">4,90</span><span class="c">6,00</span>
+        <span class="c">3,10</span><span class="c">5,00</span><span class="c">6,10</span>
       </li>
       <li class="t3 reveal">
         <span class="name" data-ca="Johnnie Walker negre" data-en="Johnnie Walker Black Label" data-fr="Johnnie Walker Black Label" data-zh="尊尼获加黑牌">Johnnie Walker negro</span>
-        <span class="c">3,00</span><span class="c">4,90</span><span class="c">6,00</span>
+        <span class="c">3,10</span><span class="c">5,00</span><span class="c">6,10</span>
       </li>
       <li class="t3 reveal">
         <span class="name">Cardhu</span>
-        <span class="c">3,20</span><span class="c">5,10</span><span class="c">6,30</span>
+        <span class="c">3,30</span><span class="c">5,20</span><span class="c">6,40</span>
       </li>
       <li class="t3 reveal">
         <span class="name">Melody</span>
-        <span class="c">1,80</span><span class="c">2,40</span><span class="c">4,00</span>
+        <span class="c">1,90</span><span class="c">2,50</span><span class="c">4,10</span>
       </li>
       <li class="t3 reveal">
         <span class="name">Baileys</span>
-        <span class="c">2,00</span><span class="c">2,60</span><span class="c">4,30</span>
+        <span class="c">2,10</span><span class="c">2,70</span><span class="c">4,40</span>
       </li>
       <li class="t3 reveal">
         <span class="name">Brugal</span>
-        <span class="c">2,10</span><span class="c">2,80</span><span class="c">4,50</span>
+        <span class="c">2,20</span><span class="c">2,90</span><span class="c">4,60</span>
       </li>
       <li class="t3 reveal">
         <span class="name">Havana 5</span>
-        <span class="c">2,10</span><span class="c">2,80</span><span class="c">4,50</span>
+        <span class="c">2,20</span><span class="c">2,90</span><span class="c">4,60</span>
       </li>
       <li class="t3 reveal">
         <span class="name">Havana 7</span>
-        <span class="c">3,00</span><span class="c">5,00</span><span class="c">6,00</span>
+        <span class="c">3,10</span><span class="c">5,10</span><span class="c">6,10</span>
       </li>
       <li class="t3 reveal">
-        <span class="name" data-ca="Conyac" data-en="Spanish brandy" data-fr="Brandy espagnol" data-zh="白兰地">Coñac</span>
-        <span class="c">1,60</span><span class="c">2,00</span><span class="c">3,90</span>
+        <span class="name" data-ca="Conyac" data-en="Spanish brandy" data-fr="Brandy espagnol" data-zh="西班牙白兰地">Coñac</span>
+        <span class="c">1,70</span><span class="c">2,10</span><span class="c">4,00</span>
       </li>
       <li class="t3 reveal">
         <span class="name">Magno</span>
-        <span class="c">1,90</span><span class="c">2,60</span><span class="c">4,20</span>
+        <span class="c">2,00</span><span class="c">2,70</span><span class="c">4,30</span>
       </li>
       <li class="t3 reveal">
         <span class="name" data-ca="Patxaran" data-en="Pacharán (sloe liqueur)" data-fr="Pacharán (liqueur de prunelle)" data-zh="黑刺李酒（Pacharán）">Pacharán</span>
-        <span class="c">1,90</span><span class="c">2,50</span><span class="c">4,00</span>
+        <span class="c">2,00</span><span class="c">2,60</span><span class="c">4,10</span>
       </li>
       <li class="t3 reveal">
         <span class="name" data-ca="Ponche" data-en="Ponche (brandy liqueur)" data-fr="Ponche (liqueur au brandy)" data-zh="Ponche 白兰地利口酒">Ponche</span>
-        <span class="c">1,90</span><span class="c">2,50</span><span class="c">4,00</span>
+        <span class="c">2,00</span><span class="c">2,60</span><span class="c">4,10</span>
       </li>
       <li class="t3 reveal">
         <span class="name">Bacardí</span>
-        <span class="c">2,10</span><span class="c">2,60</span><span class="c">4,30</span>
+        <span class="c">2,20</span><span class="c">2,70</span><span class="c">4,40</span>
       </li>
       <li class="t3 reveal">
         <span class="name">Cacique</span>
-        <span class="c">2,10</span><span class="c">2,80</span><span class="c">4,30</span>
+        <span class="c">2,20</span><span class="c">2,90</span><span class="c">4,40</span>
       </li>
       <li class="t3 reveal">
         <span class="name" data-ca="Anís" data-en="Anise liqueur" data-fr="Anis" data-zh="茴香酒">Anís</span>
-        <span class="c">1,60</span><span class="c">2,00</span><span class="c">3,40</span>
+        <span class="c">1,70</span><span class="c">2,10</span><span class="c">3,50</span>
       </li>
       <li class="t3 reveal">
         <span class="name">Marie Brizard</span>
-        <span class="c">1,60</span><span class="c">2,00</span><span class="c">3,40</span>
+        <span class="c">1,70</span><span class="c">2,10</span><span class="c">3,50</span>
       </li>
       <li class="t3 reveal">
-        <span class="name" data-ca="Orujo d’herbes" data-en="Herbal orujo" data-fr="Orujo aux herbes" data-zh="草本果渣酒">Orujo de hierbas</span>
-        <span class="c">1,60</span><span class="c">2,00</span><span class="c">3,40</span>
+        <span class="name" data-ca="Orujo d’herbes" data-en="Orujo de hierbas (herbal liqueur)" data-fr="Orujo de hierbas (liqueur aux herbes)" data-zh="草本果渣酒">Orujo de hierbas</span>
+        <span class="c">1,70</span><span class="c">2,10</span><span class="c">3,50</span>
       </li>
       <li class="t3 reveal">
         <span class="name" data-ca="Crema d’orujo" data-en="Orujo cream liqueur" data-fr="Crème d’orujo" data-zh="奶油果渣酒">Orujo crema</span>
-        <span class="c">1,90</span><span class="c">2,40</span><span class="c">4,10</span>
+        <span class="c">2,00</span><span class="c">2,50</span><span class="c">4,20</span>
       </li>
       <li class="t3 reveal">
         <span class="name">Torres 5</span>
-        <span class="c">1,60</span><span class="c">2,00</span><span class="c">3,40</span>
+        <span class="c">1,70</span><span class="c">2,10</span><span class="c">3,50</span>
       </li>
       <li class="t3 reveal">
         <span class="name">José Cuervo</span>
-        <span class="c">2,20</span><span class="c">3,50</span><span class="c">4,90</span>
+        <span class="c">2,30</span><span class="c">3,60</span><span class="c">5,00</span>
       </li>
       <li class="t3 reveal">
         <span class="name">Jägermeister</span>
-        <span class="c">2,00</span><span class="c">2,80</span><span class="c">4,40</span>
+        <span class="c">2,10</span><span class="c">2,90</span><span class="c">4,50</span>
       </li>
       <li class="t3 reveal">
         <span class="name" data-ca="Vodka" data-en="Vodka" data-fr="Vodka" data-zh="伏特加">Vodka</span>
-        <span class="c">1,90</span><span class="c">2,40</span><span class="c">4,20</span>
+        <span class="c">2,00</span><span class="c">2,50</span><span class="c">4,30</span>
       </li>
       <li class="t3 reveal">
         <span class="name">Licor 43</span>
-        <span class="c">1,80</span><span class="c">2,50</span><span class="c">4,30</span>
+        <span class="c">1,90</span><span class="c">2,60</span><span class="c">4,40</span>
       </li>
       </ul>
     </section>
@@ -1760,75 +1769,75 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
       <ul class="list">
       <li class="t2 head">
         <span class="name"></span>
-        <span class="c" data-ca="Baló" data-en="Balloon" data-fr="Ballon" data-zh="球形杯">Balón</span><span class="c" data-ca="Tub" data-en="Tall" data-fr="Long" data-zh="高杯">Tubo</span>
+        <span class="c" data-ca="Baló" data-en="Balloon" data-fr="Ballon" data-zh="大肚杯">Balón</span><span class="c" data-ca="Tub" data-en="Highball" data-fr="Long" data-zh="高杯">Tubo</span>
       </li>
       <li class="t2 reveal">
         <span class="name" data-ca="Whisky" data-en="Whisky" data-fr="Whisky" data-zh="威士忌">Whisky</span>
-        <span class="c">6,20</span><span class="c">5,50</span>
+        <span class="c">6,50</span><span class="c">5,80</span>
       </li>
       <li class="t2 reveal">
         <span class="name">Four Roses</span>
-        <span class="c">6,70</span><span class="c">6,00</span>
+        <span class="c">7,00</span><span class="c">6,30</span>
       </li>
       <li class="t2 reveal">
         <span class="name">Jack Daniel&#x27;s</span>
-        <span class="c">8,20</span><span class="c">7,50</span>
+        <span class="c">8,50</span><span class="c">7,80</span>
       </li>
       <li class="t2 reveal">
         <span class="name">Chivas</span>
-        <span class="c">8,70</span><span class="c">8,00</span>
+        <span class="c">9,00</span><span class="c">8,30</span>
       </li>
       <li class="t2 reveal">
         <span class="name">Cardhu</span>
-        <span class="c">9,20</span><span class="c">8,40</span>
+        <span class="c">9,50</span><span class="c">8,70</span>
       </li>
       <li class="t2 reveal">
         <span class="name" data-ca="Rom Barceló" data-en="Barceló rum" data-fr="Rhum Barceló" data-zh="Barceló 朗姆酒">Ron Barceló</span>
-        <span class="c">6,70</span><span class="c">6,10</span>
+        <span class="c">7,00</span><span class="c">6,40</span>
       </li>
       <li class="t2 reveal">
         <span class="name">Cacique</span>
-        <span class="c">6,70</span><span class="c">6,10</span>
+        <span class="c">7,00</span><span class="c">6,40</span>
       </li>
       <li class="t2 reveal">
         <span class="name">Bacardí</span>
-        <span class="c">6,70</span><span class="c">6,10</span>
+        <span class="c">7,00</span><span class="c">6,40</span>
       </li>
       <li class="t2 reveal">
         <span class="name">Havana 5</span>
-        <span class="c">6,70</span><span class="c">6,10</span>
+        <span class="c">7,00</span><span class="c">6,40</span>
       </li>
       <li class="t2 reveal">
         <span class="name">Havana 7</span>
-        <span class="c">8,70</span><span class="c">8,10</span>
+        <span class="c">9,00</span><span class="c">8,40</span>
       </li>
       <li class="t2 reveal">
         <span class="name">Malibú</span>
-        <span class="c">6,20</span><span class="c">5,50</span>
+        <span class="c">6,50</span><span class="c">5,80</span>
       </li>
       <li class="t2 reveal">
         <span class="name">Absolut</span>
-        <span class="c">6,20</span><span class="c">5,50</span>
+        <span class="c">6,50</span><span class="c">5,80</span>
       </li>
       <li class="t2 reveal">
         <span class="name">Ponche Caballero</span>
-        <span class="c">6,20</span><span class="c">5,50</span>
+        <span class="c">6,50</span><span class="c">5,80</span>
       </li>
       <li class="t2 reveal">
         <span class="name">Brugal</span>
-        <span class="c">6,70</span><span class="c">6,10</span>
+        <span class="c">7,00</span><span class="c">6,40</span>
       </li>
       <li class="t2 reveal">
         <span class="name">Cointreau</span>
-        <span class="c">7,20</span><span class="c">6,50</span>
+        <span class="c">7,50</span><span class="c">6,80</span>
       </li>
       <li class="t2 reveal">
         <span class="name" data-ca="Johnnie Walker negre" data-en="Johnnie Walker Black Label" data-fr="Johnnie Walker Black Label" data-zh="尊尼获加黑牌">Johnnie Walker negro</span>
-        <span class="c">8,20</span><span class="c">7,50</span>
+        <span class="c">8,50</span><span class="c">7,80</span>
       </li>
       <li class="t2 reveal">
         <span class="name">Licor 43</span>
-        <span class="c">6,70</span><span class="c">6,10</span>
+        <span class="c">7,00</span><span class="c">6,40</span>
       </li>
       </ul>
       <p class="sec-note" style="margin-top:16px" data-ca="Amb Red Bull · suplement +1,20 €" data-en="With Red Bull · +1,20 € extra" data-fr="Avec Red Bull · supplément +1,20 €" data-zh="加红牛 · 另加 1,20 €">Con Red Bull · suplemento +1,20 €</p>
@@ -1839,35 +1848,35 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
       <ul class="list">
       <li class="t2 head">
         <span class="name"></span>
-        <span class="c" data-ca="Baló" data-en="Balloon" data-fr="Ballon" data-zh="球形杯">Balón</span><span class="c" data-ca="Tub" data-en="Tall" data-fr="Long" data-zh="高杯">Tubo</span>
+        <span class="c" data-ca="Baló" data-en="Balloon" data-fr="Ballon" data-zh="大肚杯">Balón</span><span class="c" data-ca="Tub" data-en="Highball" data-fr="Long" data-zh="高杯">Tubo</span>
       </li>
       <li class="t2 reveal">
         <span class="name">Larios</span>
-        <span class="c">5,70</span><span class="c">5,20</span>
-      </li>
-      <li class="t2 reveal">
-        <span class="name">Beefeater</span>
         <span class="c">6,00</span><span class="c">5,50</span>
       </li>
       <li class="t2 reveal">
+        <span class="name">Beefeater</span>
+        <span class="c">6,30</span><span class="c">5,80</span>
+      </li>
+      <li class="t2 reveal">
         <span class="name">Bombay Sapphire</span>
-        <span class="c">8,00</span><span class="c">7,50</span>
+        <span class="c">8,30</span><span class="c">7,80</span>
       </li>
       <li class="t2 reveal">
         <span class="name">Bulldog</span>
-        <span class="c">7,20</span><span class="c">6,50</span>
+        <span class="c">7,50</span><span class="c">6,80</span>
       </li>
       <li class="t2 reveal">
         <span class="name">Seagram&#x27;s</span>
-        <span class="c">6,50</span><span class="c">5,90</span>
+        <span class="c">6,80</span><span class="c">6,20</span>
       </li>
       <li class="t2 reveal">
         <span class="name">Tanqueray</span>
-        <span class="c">6,30</span><span class="c">5,70</span>
+        <span class="c">6,60</span><span class="c">6,00</span>
       </li>
       <li class="t2 reveal">
         <span class="name">Puerto de Indias</span>
-        <span class="c">6,50</span><span class="c">5,90</span>
+        <span class="c">6,80</span><span class="c">6,20</span>
       </li>
       </ul>
     </section>
